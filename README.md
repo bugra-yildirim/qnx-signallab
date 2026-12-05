@@ -91,8 +91,8 @@ One Qt-free C++17 core (`src/`, `include/`) is compiled with MSVC for Studio and
 (GCC 12, libc++) for QNX. Blocks, the pipeline format and the engine are described in
 [docs/BLOCK_SDK.md](docs/BLOCK_SDK.md); the board and telemetry interfaces in
 [docs/PROTOCOL.md](docs/PROTOCOL.md); the Studio pages in [docs/STUDIO.md](docs/STUDIO.md).
-Write your own block: [docs/CODELAB.md](docs/CODELAB.md). The submission video is a recording
-of `signallab-studio --demo --qnx` ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
+Write your own block: [docs/CODELAB.md](docs/CODELAB.md). The submission video shows the
+codelab's chapters running on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
 
 ## Try it
 
