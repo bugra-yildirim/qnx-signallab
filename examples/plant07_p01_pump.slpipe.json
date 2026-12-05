@@ -1,0 +1,113 @@
+{
+ "format": "signallab.pipeline/1",
+ "name": "plant07_p01_pump",
+ "description": "Plant 07 / asset P-01, water pump. REAL RECORDED DATA: Skoltech Anomaly Benchmark (SKAB), experiment valve1/1, 8 sensors at 1 row/s. The data feed sends one row per UDP datagram with a sequence number at 10 rows/s: ACCELERATED REPLAY, 10x the recorded rate. A 1-D convolutional autoencoder (PyTorch, exported to ONNX, trained on the first 400 rows) scores the last 60 rows. A limit learned on the same 400 rows (4/3 x the 0.999 quantile, confirmed over 5 rows) gives an experimental maintenance advisory (yellow LED); it does not change the pump. Bad data (a NaN) and a silent sender are handled by the runtime, not by the model: safe state (red LED, drive 40 %). More than 50 lost rows latch the data link fault.",
+ "runtime": {
+  "safe_bad_data": 1,
+  "watchdog_ms": 1500
+ },
+ "replay": {
+  "table": "skab/valve1/1.csv",
+  "speedup": 10
+ },
+ "blocks": [
+  {
+   "id": "pump",
+   "type": "source.udp_rows",
+   "params": {
+    "port": 5181,
+    "channels": "Accelerometer1RMS, Accelerometer2RMS, Current, Pressure, Temperature, Thermocouple, Voltage, Volume Flow RateRMS",
+    "rate": 10.0,
+    "timeout_s": 1.0,
+    "start_timeout_s": 120.0
+   }
+  },
+  {
+   "id": "win",
+   "type": "features.window",
+   "params": {
+    "length": 60
+   },
+   "inputs": {
+    "in": "pump.out"
+   }
+  },
+  {
+   "id": "ae",
+   "type": "ml.onnx",
+   "params": {
+    "onnx": {
+     "name": "skab_convae.onnx"
+    }
+   },
+   "inputs": {
+    "in": "win.out"
+   }
+  },
+  {
+   "id": "advisory",
+   "type": "detect.limit",
+   "params": {
+    "quantile": 0.999,
+    "factor": 1.3333333333333333,
+    "on_frames": 5,
+    "off_frames": 5,
+    "learned": {
+     "frames": 400,
+     "quantile_value": 0.49491247889399526,
+     "limit": 0.6598833051919937
+    }
+   },
+   "inputs": {
+    "in": "ae.value"
+   }
+  },
+  {
+   "id": "link",
+   "type": "detect.threshold",
+   "params": {
+    "threshold": 50,
+    "latch": true
+   },
+   "inputs": {
+    "in": "pump.lost"
+   }
+  },
+  {
+   "id": "advisory_led",
+   "type": "output.gpio",
+   "params": {
+    "pin": 22,
+    "function": "maintenance advisory LED (yellow)",
+    "safe_state": "on"
+   },
+   "inputs": {
+    "in": "advisory.alarm"
+   }
+  },
+  {
+   "id": "fault_led",
+   "type": "output.gpio",
+   "params": {
+    "pin": 17,
+    "function": "data link fault LED (red)",
+    "safe_state": "on"
+   },
+   "inputs": {
+    "in": "link.alarm"
+   }
+  },
+  {
+   "id": "drive",
+   "type": "output.pwm",
+   "params": {
+    "normal_duty": 83.3,
+    "protect_duty": 83.3,
+    "safe_duty": 40
+   },
+   "inputs": {
+    "in": "advisory.alarm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+# Continuous integration for the portable core: the C++ engine, blocks, DSP, ONNX interpreter
+# and runtime, with the unit and parity tests, on Windows (MSVC) and Linux (GCC), and the Python
+# SDK tests. Studio (Qt) and the QNX builds need licensed tools (Qt for the desktop build, the
+# QNX SDP) and run locally: scripts\build-windows.cmd, scripts\build-qnx.cmd, scripts\qnx-test.cmd.
+# The same checks run locally with scripts\ci-local.cmd (Windows) and scripts/ci-linux.sh (Linux);
+# on GitHub this workflow runs only when started by hand (Actions → ci → Run workflow).
+name: ci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Ninja
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIGNALLAB_BUILD_DESKTOP=OFF -DSIGNALLAB_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build
+      - name: Unit, parity and runtime tests
+        run: ctest --test-dir build --output-on-failure
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt pytest
+      - name: Python SDK tests
+        run: python -m pytest python/tests -q

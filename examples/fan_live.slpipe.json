@@ -1,0 +1,38 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "fan_live",
+  "description": "Live condition monitoring of the board's fan. Learns a healthy baseline of band powers (1x, 2x, bearing resonance), raises an alarm on GPIO17 (LED) and GPIO27 (buzzer) when the z-score exceeds 6, and slows the fan through PWM while the alarm is active. The alarm latches until acknowledged.",
+  "blocks": [
+    { "id": "accel", "type": "source.accel", "params": { "frame_size": 512 } },
+    { "id": "tach", "type": "source.tach" },
+    {
+      "id": "hp",
+      "type": "filter.butterworth",
+      "params": { "kind": "highpass", "order": 2, "cutoff_hz": 10 },
+      "inputs": { "in": "accel.out" }
+    },
+    { "id": "spec", "type": "analysis.spectrum", "inputs": { "in": "hp.out" } },
+    {
+      "id": "bands",
+      "type": "features.band",
+      "params": { "bands_hz": [35, 50, 75, 95, 900, 1500] },
+      "inputs": { "in": "spec.out" }
+    },
+    { "id": "stats", "type": "features.time", "inputs": { "in": "hp.out" } },
+    { "id": "z", "type": "detect.zscore", "inputs": { "in": "bands.out" } },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "threshold": 6.0, "hysteresis": 2.0, "on_frames": 2, "off_frames": 5, "latch": true },
+      "inputs": { "in": "z.score" }
+    },
+    { "id": "led", "type": "output.gpio", "params": { "pin": 17 }, "inputs": { "in": "alarm.alarm" } },
+    { "id": "buzzer", "type": "output.gpio", "params": { "pin": 27 }, "inputs": { "in": "alarm.alarm" } },
+    {
+      "id": "protect",
+      "type": "output.pwm",
+      "params": { "normal_duty": 83.3, "protect_duty": 40 },
+      "inputs": { "in": "alarm.alarm" }
+    }
+  ]
+}

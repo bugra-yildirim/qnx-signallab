@@ -1,0 +1,351 @@
+{
+ "format": "signallab.pipeline/1",
+ "name": "hydraulic",
+ "description": "Condition of a hydraulic test rig (UCI, Helwig et al. 2015): 11 sensors per 60 s load cycle, time-domain features, and one gradient-boosting classifier (ONNX) per component: cooler, valve, pump leakage, accumulator. One step = one cycle. Data: python/tools/get_project_data.py hydraulic",
+ "blocks": [
+  {
+   "id": "ps1",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/PS1_10hz.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "ps1_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "ps1.out"
+   }
+  },
+  {
+   "id": "ps2",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/PS2_10hz.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "ps2_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "ps2.out"
+   }
+  },
+  {
+   "id": "ps3",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/PS3_10hz.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "ps3_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "ps3.out"
+   }
+  },
+  {
+   "id": "eps1",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/EPS1_10hz.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "eps1_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "eps1.out"
+   }
+  },
+  {
+   "id": "fs1",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/FS1.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "fs1_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "fs1.out"
+   }
+  },
+  {
+   "id": "fs2",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/FS2.txt",
+    "fs": 10.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "fs2_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "fs2.out"
+   }
+  },
+  {
+   "id": "ts1",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/TS1.txt",
+    "fs": 1.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "ts1_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "ts1.out"
+   }
+  },
+  {
+   "id": "vs1",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/VS1.txt",
+    "fs": 1.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "vs1_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "vs1.out"
+   }
+  },
+  {
+   "id": "ce",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/CE.txt",
+    "fs": 1.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "ce_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "ce.out"
+   }
+  },
+  {
+   "id": "cp",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/CP.txt",
+    "fs": 1.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "cp_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "cp.out"
+   }
+  },
+  {
+   "id": "se",
+   "type": "source.rows",
+   "params": {
+    "path": "hydraulic/SE.txt",
+    "fs": 1.0,
+    "frame_interval_s": 60.0
+   }
+  },
+  {
+   "id": "se_t",
+   "type": "features.time",
+   "inputs": {
+    "in": "se.out"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "features.merge",
+   "inputs": {
+    "a": "ps1_t.out",
+    "b": "ps2_t.out"
+   },
+   "params": {
+    "prefix_a": "PS1_",
+    "prefix_b": "PS2_"
+   }
+  },
+  {
+   "id": "m2",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m1.out",
+    "b": "ps3_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "PS3_"
+   }
+  },
+  {
+   "id": "m3",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m2.out",
+    "b": "eps1_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "EPS1_"
+   }
+  },
+  {
+   "id": "m4",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m3.out",
+    "b": "fs1_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "FS1_"
+   }
+  },
+  {
+   "id": "m5",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m4.out",
+    "b": "fs2_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "FS2_"
+   }
+  },
+  {
+   "id": "m6",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m5.out",
+    "b": "ts1_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "TS1_"
+   }
+  },
+  {
+   "id": "m7",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m6.out",
+    "b": "vs1_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "VS1_"
+   }
+  },
+  {
+   "id": "m8",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m7.out",
+    "b": "ce_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "CE_"
+   }
+  },
+  {
+   "id": "m9",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m8.out",
+    "b": "cp_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "CP_"
+   }
+  },
+  {
+   "id": "features",
+   "type": "features.merge",
+   "inputs": {
+    "a": "m9.out",
+    "b": "se_t.out"
+   },
+   "params": {
+    "prefix_a": "",
+    "prefix_b": "SE_"
+   }
+  },
+  {
+   "id": "cooler",
+   "type": "ml.onnx",
+   "inputs": {
+    "in": "features.out"
+   },
+   "params": {
+    "onnx": {
+     "name": "hydraulic_cooler.onnx"
+    }
+   }
+  },
+  {
+   "id": "valve",
+   "type": "ml.onnx",
+   "inputs": {
+    "in": "features.out"
+   },
+   "params": {
+    "onnx": {
+     "name": "hydraulic_valve.onnx"
+    }
+   }
+  },
+  {
+   "id": "pump",
+   "type": "ml.onnx",
+   "inputs": {
+    "in": "features.out"
+   },
+   "params": {
+    "onnx": {
+     "name": "hydraulic_pump.onnx"
+    }
+   }
+  },
+  {
+   "id": "accumulator",
+   "type": "ml.onnx",
+   "inputs": {
+    "in": "features.out"
+   },
+   "params": {
+    "onnx": {
+     "name": "hydraulic_accumulator.onnx"
+    }
+   }
+  }
+ ]
+}

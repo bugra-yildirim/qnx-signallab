@@ -1,0 +1,47 @@
+# Build outputs
+/build/
+/out/
+/install/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+
+# CMake user files
+CMakeUserPresets.json
+
+# Python
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+/.vs/
+/.vscode/*
+!/.vscode/extensions.json
+
+# Run outputs written to the current folder when a pipeline runs from the repository root
+/*.csv
+/summary.json
+/trace.jsonl
+
+# Local data, experiments and target artifacts (never committed)
+/data/raw/
+/data/local/
+/experiments/runs/
+*.qcow2
+*.vmdk
+*.img
+
+# Secrets
+*.pem
+id_rsa*
+id_ed25519*
+.env
+/dist/

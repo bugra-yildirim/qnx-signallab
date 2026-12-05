@@ -1,0 +1,52 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "ims_bearing",
+  "description": "Real run-to-failure data: NASA IMS bearing test 2, bearing 1 (outer race failure after about 164 hours at 2000 rpm). One 0.1 s excerpt of every 10-minute snapshot (python/tools/get_ims_data.py writes the recording). Envelope analysis of the 2-8 kHz band shows the outer-race defect frequency (BPFO about 236 Hz); a Mahalanobis detector learned from the first hours raises the alarm, and the remaining useful life is estimated from the trend of the BPFO amplitude. Learn the baseline from 20 frames (about 3 hours) or more; Run plays the whole recording.",
+  "blocks": [
+    {
+      "id": "rec",
+      "type": "source.recording",
+      "params": { "path": "ims_test2_bearing1.csv", "frame_size": 2048, "frame_interval_s": 600 }
+    },
+    {
+      "id": "env",
+      "type": "analysis.envelope",
+      "params": { "band_low_hz": 2000, "band_high_hz": 8000 },
+      "inputs": { "in": "rec.out" }
+    },
+    {
+      "id": "bpfo",
+      "type": "features.band",
+      "params": { "bands_hz": [225, 245] },
+      "inputs": { "in": "env.spectrum" }
+    },
+    { "id": "stats", "type": "features.time", "inputs": { "in": "rec.out" } },
+    { "id": "features", "type": "features.merge", "inputs": { "a": "bpfo.out", "b": "stats.out" } },
+    {
+      "id": "anomaly",
+      "type": "detect.mahalanobis",
+      "params": { "features": "band_225_245, rms, kurtosis" },
+      "inputs": { "in": "features.out" }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "threshold": 8.0, "hysteresis": 2.0, "on_frames": 3, "off_frames": 6, "latch": true },
+      "inputs": { "in": "anomaly.score" }
+    },
+    {
+      "id": "rul",
+      "type": "prognosis.rul",
+      "params": {
+        "feature": "band_225_245",
+        "failure_threshold": 0.005,
+        "model": "exponential",
+        "window_s": 86400,
+        "min_points": 24,
+        "warn_s": 86400,
+        "horizon_s": 2592000
+      },
+      "inputs": { "in": "bpfo.out" }
+    }
+  ]
+}

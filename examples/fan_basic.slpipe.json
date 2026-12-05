@@ -1,0 +1,56 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "fan_basic",
+  "description": "Simulated fan at 2500 rpm (1x = 41.7 Hz) with an outer-race bearing defect (147 Hz impulses exciting a 1.2 kHz resonance). High-pass filter, spectrum, band power and time features; alarm on RMS.",
+  "blocks": [
+    {
+      "id": "fan",
+      "type": "source.generator",
+      "params": {
+        "fs": 3200,
+        "frame_size": 1024,
+        "tone_freqs_hz": [41.7, 83.4],
+        "tone_amps": [1.0, 0.3],
+        "noise_std": 0.05,
+        "impulse_rate_hz": 147.0,
+        "impulse_amp": 0.6,
+        "resonance_hz": 1200,
+        "decay_ms": 2,
+        "seed": 7,
+        "duration_s": 30
+      }
+    },
+    {
+      "id": "hp",
+      "type": "filter.butterworth",
+      "params": { "kind": "highpass", "order": 2, "cutoff_hz": 10 },
+      "inputs": { "in": "fan.out" }
+    },
+    {
+      "id": "spec",
+      "type": "analysis.spectrum",
+      "params": { "window": "hann" },
+      "inputs": { "in": "hp.out" }
+    },
+    {
+      "id": "bands",
+      "type": "features.band",
+      "params": { "bands_hz": [30, 60, 60, 120, 120, 200, 900, 1500] },
+      "inputs": { "in": "spec.out" }
+    },
+    {
+      "id": "stats",
+      "type": "features.time",
+      "inputs": { "in": "hp.out" }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "feature": "rms", "threshold": 1.0, "hysteresis": 0.05, "on_frames": 2, "off_frames": 3 },
+      "inputs": { "in": "stats.out" }
+    },
+    { "id": "rec_stats", "type": "output.recorder", "params": { "path": "stats.csv" }, "inputs": { "in": "stats.out" } },
+    { "id": "rec_bands", "type": "output.recorder", "params": { "path": "bands.csv" }, "inputs": { "in": "bands.out" } },
+    { "id": "rec_alarm", "type": "output.recorder", "params": { "path": "alarm.csv" }, "inputs": { "in": "alarm.alarm" } }
+  ]
+}

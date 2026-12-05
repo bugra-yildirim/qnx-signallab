@@ -1,0 +1,40 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "skab_convae",
+  "description": "Temporal anomalies of the SKAB water-pump rig with a 1-D convolutional autoencoder (PyTorch, exported to ONNX): the last 60 seconds of the 8 sensors in, the reconstruction error out; alarm limit 4/3 x the 99.9 % quantile of the first 400 seconds, and the same with a 5 s delay. Model trained on valve1/1 by python/tools/project_skab_convae.py. One step = one second. Data: python/tools/get_project_data.py skab",
+  "blocks": [
+    {
+      "id": "pump",
+      "type": "source.table",
+      "params": {
+        "path": "skab/valve1/1.csv",
+        "exclude": "anomaly, changepoint",
+        "frame_interval_s": 1.0
+      }
+    },
+    {
+      "id": "win",
+      "type": "features.window",
+      "inputs": { "in": "pump.out" },
+      "params": { "length": 60 }
+    },
+    {
+      "id": "ae",
+      "type": "ml.onnx",
+      "inputs": { "in": "win.out" },
+      "params": { "onnx": { "name": "skab_convae.onnx" } }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.limit",
+      "inputs": { "in": "ae.value" },
+      "params": { "quantile": 0.999, "factor": 1.3333333333333333 }
+    },
+    {
+      "id": "alarm5s",
+      "type": "detect.limit",
+      "inputs": { "in": "ae.value" },
+      "params": { "quantile": 0.999, "factor": 1.3333333333333333, "on_frames": 5, "off_frames": 5 }
+    }
+  ]
+}

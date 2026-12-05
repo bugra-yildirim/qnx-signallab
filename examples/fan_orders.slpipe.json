@@ -1,0 +1,50 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "fan_orders",
+  "description": "Rotating-machinery analysis of the simulated fan: computed order tracking with the tachometer (32 samples per revolution), the order spectrum and its order map, the synchronous average of the fan's revolution, and the speed estimated from the vibration alone (no tachometer) next to the tach. An imbalance raises the 1x order, the protective PWM halves the speed, and the 1x line stays at order 1 in the order map while it moves in the time spectrum's waterfall.",
+  "blocks": [
+    { "id": "accel", "type": "source.accel", "params": { "frame_size": 512 } },
+    { "id": "tach", "type": "source.tach" },
+    {
+      "id": "lp",
+      "type": "filter.butterworth",
+      "params": { "kind": "lowpass", "order": 4, "cutoff_hz": 400 },
+      "inputs": { "in": "accel.out" }
+    },
+    { "id": "spec", "type": "analysis.spectrum", "params": { "window": "hann" }, "inputs": { "in": "lp.out" } },
+    {
+      "id": "speed",
+      "type": "analysis.speed_estimate",
+      "params": { "window": 4096, "min_rpm": 600, "max_rpm": 3600, "harmonics": 3 },
+      "inputs": { "in": "accel.out" }
+    },
+    {
+      "id": "angle",
+      "type": "analysis.order_track",
+      "params": { "samples_per_rev": 32, "revolutions": 16, "min_rpm": 300 },
+      "inputs": { "in": "lp.out", "rpm": "tach.rpm" }
+    },
+    { "id": "orders", "type": "analysis.spectrum", "params": { "window": "hann" }, "inputs": { "in": "angle.out" } },
+    { "id": "tsa", "type": "analysis.tsa", "params": { "average_frames": 4 }, "inputs": { "in": "angle.out" } },
+    { "id": "tsa_stats", "type": "features.time", "inputs": { "in": "tsa.out" } },
+    {
+      "id": "one_x",
+      "type": "features.order",
+      "params": { "orders": [1, 2] },
+      "inputs": { "spectrum": "spec.out", "rpm": "tach.rpm" }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "feature": "order_1", "threshold": 0.3, "hysteresis": 0.05, "on_frames": 2, "off_frames": 5, "latch": true },
+      "inputs": { "in": "one_x.out" }
+    },
+    { "id": "led", "type": "output.gpio", "params": { "pin": 17, "function": "alarm LED", "safe_state": "on" }, "inputs": { "in": "alarm.alarm" } },
+    {
+      "id": "protect",
+      "type": "output.pwm",
+      "params": { "normal_duty": 83.3, "protect_duty": 40, "safe_duty": 40 },
+      "inputs": { "in": "alarm.alarm" }
+    }
+  ]
+}

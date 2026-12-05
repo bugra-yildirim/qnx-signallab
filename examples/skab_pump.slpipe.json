@@ -1,0 +1,72 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "skab_pump",
+  "description": "Anomalies of a real water-pump test rig (Skoltech Anomaly Benchmark): Hotelling's T-squared (Mahalanobis distance) of 8 sensors learned from the first 400 seconds of an experiment, an alarm limit learned from the same baseline (4/3 x the 99.9 % quantile), the same limit with a 5 s alarm delay, and EWMA and CUSUM charts of the score. One step = one second. Data: python/tools/get_project_data.py skab",
+  "blocks": [
+    {
+      "id": "pump",
+      "type": "source.table",
+      "params": {
+        "path": "skab/valve1/1.csv",
+        "exclude": "anomaly, changepoint",
+        "frame_interval_s": 1.0
+      }
+    },
+    {
+      "id": "t2",
+      "type": "detect.mahalanobis",
+      "inputs": {
+        "in": "pump.out"
+      },
+      "params": {
+        "regularization": 0.01
+      }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.limit",
+      "inputs": {
+        "in": "t2.score"
+      },
+      "params": {
+        "quantile": 0.999,
+        "factor": 1.3333333333333333
+      }
+    },
+    {
+      "id": "alarm5s",
+      "type": "detect.limit",
+      "inputs": {
+        "in": "t2.score"
+      },
+      "params": {
+        "quantile": 0.999,
+        "factor": 1.3333333333333333,
+        "on_frames": 5,
+        "off_frames": 5
+      }
+    },
+    {
+      "id": "ewma",
+      "type": "detect.ewma",
+      "inputs": {
+        "in": "t2.score"
+      },
+      "params": {
+        "lambda": 0.2,
+        "limit": 3.0
+      }
+    },
+    {
+      "id": "cusum",
+      "type": "detect.cusum",
+      "inputs": {
+        "in": "t2.score"
+      },
+      "params": {
+        "k": 0.5,
+        "h": 5.0
+      }
+    }
+  ]
+}

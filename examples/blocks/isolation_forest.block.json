@@ -1,0 +1,41 @@
+{
+  "category": "AI",
+  "description": "Anomaly score of an isolation forest trained on healthy frames (scikit-learn)",
+  "doc": "",
+  "id": "ai.isolation_forest",
+  "params": [
+    {
+      "default": 50,
+      "description": "more trees: steadier score, more time per frame",
+      "key": "trees",
+      "label": "Trees",
+      "max": 400,
+      "min": 10,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": 128,
+      "description": "",
+      "key": "samples",
+      "label": "Samples per tree",
+      "max": 4096,
+      "min": 16,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": "",
+      "description": "comma-separated feature names; empty = all",
+      "key": "features",
+      "label": "Features",
+      "required": false,
+      "type": "string",
+      "unit": ""
+    }
+  ],
+  "task": "anomaly",
+  "title": "Isolation Forest anomaly"
+}

@@ -1,0 +1,43 @@
+{
+  "category": "AI",
+  "description": "PCA of healthy, standardised features; score = SPE or T² (scikit-learn)",
+  "doc": "",
+  "id": "ai.pca_monitor",
+  "params": [
+    {
+      "default": 0.95,
+      "description": "share of the healthy variance the subspace keeps",
+      "key": "variance",
+      "label": "Explained variance",
+      "max": 0.999,
+      "min": 0.5,
+      "required": false,
+      "type": "number",
+      "unit": ""
+    },
+    {
+      "default": "spe",
+      "description": "",
+      "key": "score",
+      "label": "Score",
+      "options": [
+        "spe",
+        "t2"
+      ],
+      "required": false,
+      "type": "enum",
+      "unit": ""
+    },
+    {
+      "default": "",
+      "description": "comma-separated feature names; empty = all",
+      "key": "features",
+      "label": "Features",
+      "required": false,
+      "type": "string",
+      "unit": ""
+    }
+  ],
+  "task": "anomaly",
+  "title": "PCA monitor (SPE / T²)"
+}

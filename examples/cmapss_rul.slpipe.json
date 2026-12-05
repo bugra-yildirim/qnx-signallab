@@ -1,0 +1,42 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "cmapss_rul",
+  "description": "Remaining useful life of a turbofan engine (NASA C-MAPSS FD001): the last 30 cycles of 14 sensors into an LSTM trained in PyTorch, and a linear baseline. One step = one flight cycle. Data: python/tools/get_project_data.py cmapss",
+  "blocks": [
+    {
+      "id": "engine",
+      "type": "source.table",
+      "params": {
+        "path": "cmapss/test_FD001.csv",
+        "columns": "s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s17, s20, s21",
+        "group_column": "unit",
+        "group": "31",
+        "frame_interval_s": 1.0
+      }
+    },
+    {
+      "id": "window",
+      "type": "features.window",
+      "inputs": {"in": "engine.out"},
+      "params": {"length": 30}
+    },
+    {
+      "id": "rul",
+      "type": "ml.onnx",
+      "inputs": {"in": "window.out"},
+      "params": {"onnx": {"name": "cmapss_rul_lstm.onnx"}}
+    },
+    {
+      "id": "linear",
+      "type": "ml.onnx",
+      "inputs": {"in": "window.out"},
+      "params": {"onnx": {"name": "cmapss_rul_linear.onnx"}}
+    },
+    {
+      "id": "due",
+      "type": "detect.threshold",
+      "inputs": {"in": "rul.value"},
+      "params": {"direction": "below", "threshold": 30.0, "hysteresis": 5.0, "on_frames": 3, "latch": true}
+    }
+  ]
+}

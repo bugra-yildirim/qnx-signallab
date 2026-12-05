@@ -1,0 +1,26 @@
+PART 2 - QNX COMPONENTS
+=======================
+
+The programs in the "qnx-x86_64" folder of this installation (signallab-runtime, signallab-vboard,
+signallab-ctl, signallab-load) are built for QNX 8.0 with the QNX Software Development Platform
+8.0 under its non-commercial licence. They are a non-commercial demonstration product of
+SignalLab and may contain BlackBerry software (QNX), which BlackBerry Limited or its affiliates
+license, and do not sell, to the developer of SignalLab.
+
+These QNX components are distributed on the condition that you accept the end-user licence
+agreement that BlackBerry attaches to its QNX non-commercial licence for this purpose ("Exhibit B
+EULA" of the QNX Software Non-Commercial License Agreement). Its text follows below. In short:
+the BlackBerry software is licensed to you only as delivered, only for demonstration and
+evaluation and not for production use; the binding terms are those of the text below.
+
+By accepting this agreement you accept the Exhibit B EULA for the QNX components as well. If you
+do not accept it, do not install SignalLab, or remove the "qnx-x86_64" folder; the Windows part
+of SignalLab is licensed under the MIT licence above alone.
+
+QNX is a trademark of BlackBerry Limited. SignalLab is not affiliated with or endorsed by
+BlackBerry or QNX.
+
+--- Exhibit B EULA (BlackBerry) ---
+
+[EXHIBIT-B-TEXT: paste the text of Exhibit B of your QNX Software Non-Commercial License
+Agreement here, unchanged, before publishing a release.]

@@ -1,0 +1,41 @@
+{
+  "category": "AI",
+  "description": "Healthy / imbalance / bearing defect from the features (scikit-learn random forest)",
+  "doc": "",
+  "id": "ai.fault_classifier",
+  "params": [
+    {
+      "default": 50,
+      "description": "",
+      "key": "trees",
+      "label": "Trees",
+      "max": 300,
+      "min": 5,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": 8,
+      "description": "",
+      "key": "depth",
+      "label": "Maximum depth",
+      "max": 30,
+      "min": 2,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": "",
+      "description": "comma-separated feature names; empty = all",
+      "key": "features",
+      "label": "Features",
+      "required": false,
+      "type": "string",
+      "unit": ""
+    }
+  ],
+  "task": "classify",
+  "title": "Fault classifier (random forest)"
+}

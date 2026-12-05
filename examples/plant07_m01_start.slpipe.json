@@ -1,0 +1,40 @@
+{
+ "format": "signallab.pipeline/1",
+ "name": "plant07_m01_start",
+ "description": "Plant 07 / asset M-01, motor bearing. REAL RECORDED DATA: NASA IMS test 2, bearing 1, a bearing run to failure (outer race, about 164 hours at 2000 rpm). RECORDED DATA REPLAY at the recorded 20 kHz: 30 snapshots of the healthy start (hours 5-10), 20 of early damage (hours 96-99) and 20 of advanced damage (hours 157-160), 72 s in all. Envelope analysis (2-8 kHz band) and the energy at the outer-race defect frequency (BPFO, about 236 Hz). Starter of the tutorial 'Before the Breakdown': the signal path only. Add the early warning and critical limits and the outputs (docs/tutorials).",
+ "blocks": [
+  {
+   "id": "rec",
+   "type": "source.recording",
+   "params": {
+    "path": "ims_m01_scenario.csv",
+    "column": "accel_g",
+    "frame_size": 2048
+   }
+  },
+  {
+   "id": "env",
+   "type": "analysis.envelope",
+   "params": {
+    "band_low_hz": 2000,
+    "band_high_hz": 8000
+   },
+   "inputs": {
+    "in": "rec.out"
+   }
+  },
+  {
+   "id": "bpfo",
+   "type": "features.band",
+   "params": {
+    "bands_hz": [
+     225,
+     245
+    ]
+   },
+   "inputs": {
+    "in": "env.spectrum"
+   }
+  }
+ ]
+}

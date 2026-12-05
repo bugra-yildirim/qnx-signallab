@@ -1,0 +1,127 @@
+{
+ "format": "signallab.pipeline/1",
+ "name": "plant07_m01_bearing",
+ "description": "Plant 07 / asset M-01, motor bearing. REAL RECORDED DATA: NASA IMS test 2, bearing 1, a bearing run to failure (outer race, about 164 hours at 2000 rpm). RECORDED DATA REPLAY at the recorded 20 kHz: 30 snapshots of the healthy start (hours 5-10), 20 of early damage (hours 96-99) and 20 of advanced damage (hours 157-160), 72 s in all. Envelope analysis (2-8 kHz band) and the energy at the outer-race defect frequency (BPFO, about 236 Hz). Two limits learned from the healthy start: early warning at 2x (yellow LED) and critical at 6x (red LED, buzzer, motor drive reduced from 83.3 % to 40 %). The outputs are on the VIRTUAL INDUSTRIAL I/O board; the recorded vibration does not change when the drive is reduced.",
+ "blocks": [
+  {
+   "id": "rec",
+   "type": "source.recording",
+   "params": {
+    "path": "ims_m01_scenario.csv",
+    "column": "accel_g",
+    "frame_size": 2048
+   }
+  },
+  {
+   "id": "env",
+   "type": "analysis.envelope",
+   "params": {
+    "band_low_hz": 2000,
+    "band_high_hz": 8000
+   },
+   "inputs": {
+    "in": "rec.out"
+   }
+  },
+  {
+   "id": "bpfo",
+   "type": "features.band",
+   "params": {
+    "bands_hz": [
+     225,
+     245
+    ]
+   },
+   "inputs": {
+    "in": "env.spectrum"
+   }
+  },
+  {
+   "id": "warning",
+   "type": "detect.limit",
+   "params": {
+    "feature": "band_225_245",
+    "quantile": 0.999,
+    "on_frames": 3,
+    "off_frames": 6,
+    "latch": true,
+    "factor": 2.0,
+    "learned": {
+     "frames": 290,
+     "quantile_value": 0.00012941049362654374,
+     "limit": 0.0002588209872530875
+    }
+   },
+   "inputs": {
+    "in": "bpfo.out"
+   }
+  },
+  {
+   "id": "critical",
+   "type": "detect.limit",
+   "params": {
+    "feature": "band_225_245",
+    "quantile": 0.999,
+    "on_frames": 3,
+    "off_frames": 6,
+    "latch": true,
+    "factor": 6.0,
+    "learned": {
+     "frames": 290,
+     "quantile_value": 0.00012941049362654374,
+     "limit": 0.0007764629617592624
+    }
+   },
+   "inputs": {
+    "in": "bpfo.out"
+   }
+  },
+  {
+   "id": "warn_led",
+   "type": "output.gpio",
+   "params": {
+    "pin": 22,
+    "function": "early warning LED (yellow)",
+    "safe_state": "on"
+   },
+   "inputs": {
+    "in": "warning.alarm"
+   }
+  },
+  {
+   "id": "crit_led",
+   "type": "output.gpio",
+   "params": {
+    "pin": 17,
+    "function": "critical LED (red)",
+    "safe_state": "on"
+   },
+   "inputs": {
+    "in": "critical.alarm"
+   }
+  },
+  {
+   "id": "buzzer",
+   "type": "output.gpio",
+   "params": {
+    "pin": 27,
+    "function": "buzzer"
+   },
+   "inputs": {
+    "in": "critical.alarm"
+   }
+  },
+  {
+   "id": "drive",
+   "type": "output.pwm",
+   "params": {
+    "normal_duty": 83.3,
+    "protect_duty": 40,
+    "safe_duty": 40
+   },
+   "inputs": {
+    "in": "critical.alarm"
+   }
+  }
+ ]
+}

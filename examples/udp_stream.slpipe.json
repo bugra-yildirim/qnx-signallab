@@ -1,0 +1,29 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "udp_stream",
+  "description": "A vibration channel streamed over UDP (float32, 3200 Hz) by a data logger, or by 'signallab-runtime stream examples/recordings/fan_bearing_wear.csv --host <target>'. Time features and an RMS alarm; no board needed (live --board none).",
+  "blocks": [
+    {
+      "id": "udp",
+      "type": "source.udp",
+      "params": { "port": 5180, "fs": 3200, "frame_size": 1024, "format": "float32", "timeout_s": 2.0 }
+    },
+    {
+      "id": "hp",
+      "type": "filter.butterworth",
+      "params": { "kind": "highpass", "order": 2, "cutoff_hz": 10 },
+      "inputs": { "in": "udp.out" }
+    },
+    {
+      "id": "stats",
+      "type": "features.time",
+      "inputs": { "in": "hp.out" }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "feature": "rms", "threshold": 0.35, "hysteresis": 0.02, "on_frames": 3, "off_frames": 3 },
+      "inputs": { "in": "stats.out" }
+    }
+  ]
+}

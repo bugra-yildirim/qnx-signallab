@@ -1,0 +1,285 @@
+{
+ "experiments": 34,
+ "train_rows": 400,
+ "files": [
+  {
+   "file": "valve1/0.csv",
+   "rows": 1147,
+   "ucl": 6.53857955302212,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/1.csv",
+   "rows": 1145,
+   "ucl": 6.653857583015795,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/2.csv",
+   "rows": 1075,
+   "ucl": 7.1582766602185925,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/3.csv",
+   "rows": 1148,
+   "ucl": 6.983714844846731,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/4.csv",
+   "rows": 1095,
+   "ucl": 6.123307245317464,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/5.csv",
+   "rows": 1154,
+   "ucl": 6.193778402393259,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/6.csv",
+   "rows": 1154,
+   "ucl": 7.04684501110649,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/7.csv",
+   "rows": 1094,
+   "ucl": 5.723487808249132,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/8.csv",
+   "rows": 1144,
+   "ucl": 6.737622734906434,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/9.csv",
+   "rows": 1148,
+   "ucl": 6.272357007050522,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/10.csv",
+   "rows": 1146,
+   "ucl": 5.847811267489811,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/11.csv",
+   "rows": 1141,
+   "ucl": 7.546214410124425,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/12.csv",
+   "rows": 1140,
+   "ucl": 5.954806568143696,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/13.csv",
+   "rows": 1140,
+   "ucl": 6.071218849389237,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/14.csv",
+   "rows": 1139,
+   "ucl": 5.874926533772931,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve1/15.csv",
+   "rows": 1150,
+   "ucl": 6.950186216829523,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve2/0.csv",
+   "rows": 1125,
+   "ucl": 6.322271037055899,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve2/1.csv",
+   "rows": 1063,
+   "ucl": 6.197085721476566,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve2/2.csv",
+   "rows": 1129,
+   "ucl": 5.908627123224996,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "valve2/3.csv",
+   "rows": 995,
+   "ucl": 6.077687284295201,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/1.csv",
+   "rows": 745,
+   "ucl": 5.738103816250596,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/2.csv",
+   "rows": 780,
+   "ucl": 6.661386034406856,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/3.csv",
+   "rows": 1137,
+   "ucl": 6.791225920639795,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/4.csv",
+   "rows": 1191,
+   "ucl": 6.027069781573577,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/5.csv",
+   "rows": 1155,
+   "ucl": 7.373463067830496,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/6.csv",
+   "rows": 1147,
+   "ucl": 6.456626297379645,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/7.csv",
+   "rows": 1090,
+   "ucl": 6.972083077220682,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/8.csv",
+   "rows": 1147,
+   "ucl": 6.036024032668571,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/9.csv",
+   "rows": 1144,
+   "ucl": 6.435142592891782,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/10.csv",
+   "rows": 1327,
+   "ucl": 6.466027411634445,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/11.csv",
+   "rows": 1190,
+   "ucl": 8.025455383221503,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/12.csv",
+   "rows": 1048,
+   "ucl": 6.261108431020168,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/13.csv",
+   "rows": 923,
+   "ucl": 7.084691211105731,
+   "cpp_limit_matches_python": true
+  },
+  {
+   "file": "other/14.csv",
+   "rows": 905,
+   "ucl": 6.681943761276113,
+   "cpp_limit_matches_python": true
+  }
+ ],
+ "t2": {
+  "f1": 0.7031,
+  "far": 26.48,
+  "mar": 33.38,
+  "tp": 8508,
+  "tn": 8109,
+  "fp": 2921,
+  "fn": 4263,
+  "events": {
+   "detected": 33,
+   "missed": 1,
+   "median_delay_s": 22.0,
+   "false_alarm_episodes": 243
+  }
+ },
+ "limit5s": {
+  "f1": 0.704,
+  "far": 25.95,
+  "mar": 33.51,
+  "tp": 8492,
+  "tn": 8168,
+  "fp": 2862,
+  "fn": 4279,
+  "events": {
+   "detected": 29,
+   "missed": 5,
+   "median_delay_s": 57.0,
+   "false_alarm_episodes": 19
+  }
+ },
+ "ewma": {
+  "f1": 0.751,
+  "far": 68.22,
+  "mar": 4.44,
+  "tp": 12204,
+  "tn": 3505,
+  "fp": 7525,
+  "fn": 567,
+  "events": {
+   "detected": 34,
+   "missed": 0,
+   "median_delay_s": 0.0,
+   "false_alarm_episodes": 207
+  }
+ },
+ "cusum": {
+  "f1": 0.7236,
+  "far": 86.87,
+  "mar": 0.77,
+  "tp": 12673,
+  "tn": 1448,
+  "fp": 9582,
+  "fn": 98,
+  "events": {
+   "detected": 34,
+   "missed": 0,
+   "median_delay_s": 0.0,
+   "false_alarm_episodes": 65
+  }
+ },
+ "always": {
+  "f1": 0.6984,
+  "far": 100.0,
+  "mar": 0.0,
+  "tp": 12771,
+  "tn": 0,
+  "fp": 11030,
+  "fn": 0,
+  "events": {
+   "detected": 34,
+   "missed": 0,
+   "median_delay_s": 0.0,
+   "false_alarm_episodes": 33
+  }
+ }
+}

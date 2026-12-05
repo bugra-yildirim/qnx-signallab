@@ -1,0 +1,87 @@
+{
+  "format": "signallab.pipeline/1",
+  "name": "fan_monitor",
+  "description": "Predictive maintenance of the board's fan. Order tracking follows the measured speed (1x imbalance, 2x, speed-normalised), envelope analysis finds the bearing defect frequency (BPFO = 3.52 x shaft), a Mahalanobis detector learned from healthy data raises a latched alarm (LED GPIO17, buzzer GPIO27, fan slowed through PWM), and the remaining useful life of the bearing is estimated from the trend of its defect amplitude (maintenance LED GPIO22 when the lower bound drops below 60 s).",
+  "blocks": [
+    { "id": "accel", "type": "source.accel", "params": { "frame_size": 512 } },
+    { "id": "tach", "type": "source.tach" },
+    {
+      "id": "hp",
+      "type": "filter.butterworth",
+      "params": { "kind": "highpass", "order": 2, "cutoff_hz": 10 },
+      "inputs": { "in": "accel.out" }
+    },
+    { "id": "spec", "type": "analysis.spectrum", "inputs": { "in": "hp.out" } },
+    {
+      "id": "env",
+      "type": "analysis.envelope",
+      "params": { "band_low_hz": 800, "band_high_hz": 1500 },
+      "inputs": { "in": "accel.out" }
+    },
+    {
+      "id": "orders",
+      "type": "features.order",
+      "params": { "orders": [1, 2], "normalize": "speed_squared", "reference_rpm": 2500 },
+      "inputs": { "spectrum": "spec.out", "rpm": "tach.rpm" }
+    },
+    {
+      "id": "bearing",
+      "type": "features.order",
+      "params": { "orders": [3.52] },
+      "inputs": { "spectrum": "env.spectrum", "rpm": "tach.rpm" }
+    },
+    { "id": "stats", "type": "features.time", "inputs": { "in": "hp.out" } },
+    { "id": "f1", "type": "features.merge", "inputs": { "a": "orders.out", "b": "bearing.out" } },
+    { "id": "features", "type": "features.merge", "inputs": { "a": "f1.out", "b": "stats.out" } },
+    {
+      "id": "anomaly",
+      "type": "detect.mahalanobis",
+      "params": { "features": "order_1, order_3.52" },
+      "inputs": { "in": "features.out" }
+    },
+    {
+      "id": "alarm",
+      "type": "detect.threshold",
+      "params": { "threshold": 8.0, "hysteresis": 2.0, "on_frames": 2, "off_frames": 5, "latch": true },
+      "inputs": { "in": "anomaly.score" }
+    },
+    {
+      "id": "rul",
+      "type": "prognosis.rul",
+      "params": {
+        "feature": "order_3.52",
+        "failure_threshold": 0.1,
+        "model": "exponential",
+        "window_s": 60,
+        "min_points": 12,
+        "warn_s": 60,
+        "horizon_s": 3600
+      },
+      "inputs": { "in": "bearing.out" }
+    },
+    {
+      "id": "led",
+      "type": "output.gpio",
+      "params": { "pin": 17, "function": "alarm LED", "safe_state": "on" },
+      "inputs": { "in": "alarm.alarm" }
+    },
+    {
+      "id": "buzzer",
+      "type": "output.gpio",
+      "params": { "pin": 27, "function": "buzzer" },
+      "inputs": { "in": "alarm.alarm" }
+    },
+    {
+      "id": "maintenance",
+      "type": "output.gpio",
+      "params": { "pin": 22, "function": "maintenance due LED", "safe_state": "on" },
+      "inputs": { "in": "rul.due" }
+    },
+    {
+      "id": "protect",
+      "type": "output.pwm",
+      "params": { "normal_duty": 83.3, "protect_duty": 40, "safe_duty": 40 },
+      "inputs": { "in": "alarm.alarm" }
+    }
+  ]
+}

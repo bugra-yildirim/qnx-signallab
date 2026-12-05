@@ -1,0 +1,24 @@
+SignalLab demo data (Plant 07 tutorials)
+========================================
+
+Plant 07 is a fictional plant. The measurements are real; this folder holds two excerpts so
+the tutorials work without downloading the full datasets.
+
+ims_m01_scenario.csv  (asset M-01, tutorial "Before the Breakdown")
+  70 snapshots of bearing 1 of the 2nd test of the NASA IMS bearing dataset, at the recorded
+  20 kHz, in time order: snapshots 30-59 (hours 5-10, healthy), 574-593 (hours 96-99, early
+  damage) and 940-959 (hours 157-160, advanced damage). Column accel_g is the vibration in g,
+  column source_hour the hour of the test the sample comes from.
+  Source: J. Lee, H. Qiu, G. Yu, J. Lin, and Rexnord Technical Services (2007). IMS, University
+  of Cincinnati. "Bearing Data Set", NASA Prognostics Data Repository, NASA Ames Research
+  Center, Moffett Field, CA. https://data.nasa.gov/dataset/ims-bearings
+  Licence: a work of the U.S. Government, not subject to copyright in the United States.
+  Written by python/tools/get_ims_data.py --scenario from the full dataset.
+
+skab/valve1/1.csv  (asset P-01, tutorial "The Silent Sensor")
+  Experiment valve1/1 of the Skoltech Anomaly Benchmark (SKAB) v0.9, unchanged: a water
+  circulation rig with a pump, 8 sensors at 1 row per second, with the anomaly labels.
+  Source: I. Katser, V. Kozitsin, Skoltech Anomaly Benchmark (SKAB), Kaggle 2020,
+  doi:10.34740/KAGGLE/DSV/1693952, https://github.com/waico/SKAB
+  Licence: GNU General Public License v3.0, in skab/LICENSE.txt. The complete dataset and its
+  source are at the address above (python/tools/get_project_data.py skab downloads it).

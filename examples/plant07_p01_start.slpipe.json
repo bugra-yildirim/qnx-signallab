@@ -1,0 +1,48 @@
+{
+ "format": "signallab.pipeline/1",
+ "name": "plant07_p01_start",
+ "description": "Plant 07 / asset P-01, water pump. REAL RECORDED DATA: Skoltech Anomaly Benchmark (SKAB), experiment valve1/1, 8 sensors at 1 row/s. The data feed sends one row per UDP datagram with a sequence number at 10 rows/s: ACCELERATED REPLAY, 10x the recorded rate. A 1-D convolutional autoencoder (PyTorch, exported to ONNX, trained on the first 400 rows) scores the last 60 rows. Starter of the tutorial 'The Silent Sensor': the data path and the model only. Add the advisory limit, the data link check and the outputs (docs/tutorials).",
+ "runtime": {
+  "safe_bad_data": 1,
+  "watchdog_ms": 1500
+ },
+ "replay": {
+  "table": "skab/valve1/1.csv",
+  "speedup": 10
+ },
+ "blocks": [
+  {
+   "id": "pump",
+   "type": "source.udp_rows",
+   "params": {
+    "port": 5181,
+    "channels": "Accelerometer1RMS, Accelerometer2RMS, Current, Pressure, Temperature, Thermocouple, Voltage, Volume Flow RateRMS",
+    "rate": 10.0,
+    "timeout_s": 1.0,
+    "start_timeout_s": 120.0
+   }
+  },
+  {
+   "id": "win",
+   "type": "features.window",
+   "params": {
+    "length": 60
+   },
+   "inputs": {
+    "in": "pump.out"
+   }
+  },
+  {
+   "id": "ae",
+   "type": "ml.onnx",
+   "params": {
+    "onnx": {
+     "name": "skab_convae.onnx"
+    }
+   },
+   "inputs": {
+    "in": "win.out"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "category": "AI",
+  "description": "Mean distance to the k nearest healthy frames, standardised features",
+  "doc": "",
+  "id": "ai.knn_distance",
+  "params": [
+    {
+      "default": 5,
+      "description": "",
+      "key": "k",
+      "label": "Neighbours (k)",
+      "max": 50,
+      "min": 1,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": 300,
+      "description": "limits the work per frame on the target",
+      "key": "points",
+      "label": "Healthy frames kept",
+      "max": 2000,
+      "min": 20,
+      "required": false,
+      "type": "integer",
+      "unit": ""
+    },
+    {
+      "default": "",
+      "description": "comma-separated feature names; empty = all",
+      "key": "features",
+      "label": "Features",
+      "required": false,
+      "type": "string",
+      "unit": ""
+    }
+  ],
+  "task": "anomaly",
+  "title": "k-NN distance anomaly"
+}

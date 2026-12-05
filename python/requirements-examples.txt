@@ -1,0 +1,5 @@
+# PyTorch (CPU build): needed to train the C-MAPSS LSTM and the SKAB Conv-AE projects
+# (python/tools/project_cmapss.py, project_skab_convae.py) and to regenerate the example ONNX models
+# and the test fixtures (python/tools/make_onnx_*.py). Not needed to use SignalLab or to run the tests.
+#   .venv\Scripts\python -m pip install -r python/requirements-examples.txt --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0

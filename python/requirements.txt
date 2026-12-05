@@ -1,0 +1,11 @@
+# Direct dependencies of the Python reference / training tools.
+# Exact resolved versions are pinned in requirements.lock.txt; PyTorch is in
+# requirements-examples.txt (it needs the PyTorch package index).
+numpy
+scipy
+scikit-learn
+matplotlib
+onnx
+onnxruntime
+skl2onnx
+pytest

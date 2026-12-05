@@ -1,0 +1,43 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/">
+    <file alias="signallab.png">resources/signallab.png</file>
+    <file alias="icons/arrow-right.svg">icons/arrow-right.svg</file>
+    <file alias="icons/bell.svg">icons/bell.svg</file>
+    <file alias="icons/block.svg">icons/block.svg</file>
+    <file alias="icons/book.svg">icons/book.svg</file>
+    <file alias="icons/check.svg">icons/check.svg</file>
+    <file alias="icons/chip.svg">icons/chip.svg</file>
+    <file alias="icons/clock.svg">icons/clock.svg</file>
+    <file alias="icons/compare.svg">icons/compare.svg</file>
+    <file alias="icons/console.svg">icons/console.svg</file>
+    <file alias="icons/demo.svg">icons/demo.svg</file>
+    <file alias="icons/deploy.svg">icons/deploy.svg</file>
+    <file alias="icons/file-new.svg">icons/file-new.svg</file>
+    <file alias="icons/filter.svg">icons/filter.svg</file>
+    <file alias="icons/flow.svg">icons/flow.svg</file>
+    <file alias="icons/folder.svg">icons/folder.svg</file>
+    <file alias="icons/gauge.svg">icons/gauge.svg</file>
+    <file alias="icons/help.svg">icons/help.svg</file>
+    <file alias="icons/home.svg">icons/home.svg</file>
+    <file alias="icons/learn.svg">icons/learn.svg</file>
+    <file alias="icons/link.svg">icons/link.svg</file>
+    <file alias="icons/live.svg">icons/live.svg</file>
+    <file alias="icons/monitor.svg">icons/monitor.svg</file>
+    <file alias="icons/panel-left.svg">icons/panel-left.svg</file>
+    <file alias="icons/pipeline.svg">icons/pipeline.svg</file>
+    <file alias="icons/play.svg">icons/play.svg</file>
+    <file alias="icons/plus.svg">icons/plus.svg</file>
+    <file alias="icons/power.svg">icons/power.svg</file>
+    <file alias="icons/record.svg">icons/record.svg</file>
+    <file alias="icons/recording.svg">icons/recording.svg</file>
+    <file alias="icons/save.svg">icons/save.svg</file>
+    <file alias="icons/server.svg">icons/server.svg</file>
+    <file alias="icons/shield.svg">icons/shield.svg</file>
+    <file alias="icons/spectrogram.svg">icons/spectrogram.svg</file>
+    <file alias="icons/stop.svg">icons/stop.svg</file>
+    <file alias="icons/wave.svg">icons/wave.svg</file>
+    <file alias="icons/wrench.svg">icons/wrench.svg</file>
+    <file alias="icons/zap.svg">icons/zap.svg</file>
+  </qresource>
+</RCC>
