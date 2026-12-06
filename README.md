@@ -53,7 +53,7 @@ These are the parts that use QNX itself, not just a POSIX build:
 | [`apps/runtime/device.cpp`](apps/runtime/device.cpp) | The live runtime is itself a **resource manager**: `/dev/signallab/health` and `/status` for any program on the target (`cat`), commands by `write` or **`devctl()`** (`DCMD_SIGNALLAB_STATUS/ACK/STOP/SET`, the last one live tuning, [`include/signallab/qnx_device.h`](include/signallab/qnx_device.h), client [`signallab-ctl`](apps/ctl/main.cpp)). The loop publishes its state through atomics and never waits for it. |
 | [`apps/runtime/device.cpp`](apps/runtime/device.cpp) | **Least privilege**: once set up, the runtime locks its abilities with **`procmgr_ability()`** (only `PROCMGR_AID_PRIORITY` stays; spawn, fork, setuid, pathspace, signal, … denied and locked), drops its supplementary groups and becomes `qnxuser`; `setuid(0)` is refused. `pidin -p signallab-runtime users` / `abilities` show it ([ADR-009](docs/adr/009-qnx-device-and-privileges.md)). |
 | [`src/plant/virtual_board.cpp`](src/plant/virtual_board.cpp) | Board **watchdog**: kicked every step; if the runtime crashes or hangs, the board applies the safe outputs on its own. |
-| [`src/core/log.cpp`](src/core/log.cpp) | Events go to the QNX **system log** (`slog2`, read with `slog2info`), and the threads are named (`rt-loop`, `telemetry`, `control`, `resmgr`) so `pidin` shows each with its policy and priority. Studio's **QNX page** shows both and runs the priority-under-load experiment with one click. |
+| [`src/core/log.cpp`](src/core/log.cpp) | Events go to the QNX **system log** (`slog2`, read with `slog2info`), and the threads are named (`rt-loop`, `telemetry`, `control` and `dev-signallab` in the runtime, `resmgr` in the virtual board) so `pidin` shows each with its policy and priority. Studio's **QNX page** shows both and runs the priority-under-load experiment with one click. |
 
 ### What you can check on your own target
 
@@ -92,7 +92,7 @@ One Qt-free C++17 core (`src/`, `include/`) is compiled with MSVC for Studio and
 [docs/BLOCK_SDK.md](docs/BLOCK_SDK.md); the board and telemetry interfaces in
 [docs/PROTOCOL.md](docs/PROTOCOL.md); the Studio pages in [docs/STUDIO.md](docs/STUDIO.md).
 Write your own block: [docs/CODELAB.md](docs/CODELAB.md). The submission video shows the
-codelab's chapters running on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
+project working on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
 
 ## Try it
 

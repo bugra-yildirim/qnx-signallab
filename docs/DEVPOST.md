@@ -49,8 +49,9 @@ Two live demos on real data, both in the codelab:
   the model's false alarm.
 
 And it **fails safe**: kill the runtime and the board's own watchdog puts the outputs into their
-safe state; let the loop fall below a CPU load and the same happens; stop the sensor and a kernel
-timeout hands control back to the loop.
+safe state; let the loop fall below a CPU load and the same happens; stop the sensor and a bounded
+wait hands control back to the loop (on the virtual board's sensor, a QNX kernel timeout,
+`TimerTimeout`; on network rows, a read timeout).
 
 **Create QNX target** builds the target too: it checks the PC (VirtualBox, the Windows hypervisor,
 the QNX SDP, SSH), builds a QNX 8.0 x86_64 image with the SDP's `mkqnximage`, boots it and installs
@@ -68,12 +69,12 @@ the programs. **Compare** runs a pipeline on Windows and QNX and shows they agre
 
 | File | QNX |
 |---|---|
-| `apps/vboard/main.cpp` | The virtual I/O board is a **resource manager** (`iofunc`/`dispatch`) serving `/dev/gpio/0..27` and `/dev/vboard/*`; a sensor read is held with `_RESMGR_NOREPLY` and answered by `MsgReply` from a 1 ms **timer pulse**; `io_unblock` releases readers whose timeout expired; a **watchdog** applies the safe outputs when the runtime stops kicking it. |
+| `apps/vboard/main.cpp`, `src/plant/virtual_board.cpp` | The virtual I/O board is a **resource manager** (`iofunc`/`dispatch`) serving `/dev/gpio/0..27` and `/dev/vboard/*`; a sensor read is held with `_RESMGR_NOREPLY` and answered by `MsgReply` from a 1 ms **timer pulse**; `io_unblock` releases readers whose timeout expired; a **watchdog** applies the safe outputs when the runtime stops kicking it. |
 | `apps/runtime/live.cpp` | The loop at **`SCHED_FIFO`** priority, paced by the blocking sensor read or by `timer_create` + `SIGEV_PULSE` + `MsgReceivePulse`; a lock-free queue hands telemetry to a lower-priority thread. |
 | `src/io/vboard_backend.cpp` | Board access is POSIX file I/O, i.e. QNX messages to the resource manager; the sensor read carries a **`TimerTimeout`**, so a silent sensor ends in a safe state. |
 | `apps/runtime/device.cpp`, `include/signallab/qnx_device.h`, `apps/ctl/main.cpp` | The running loop is itself a **resource manager**: `/dev/signallab/health`, `/status`, and **`devctl()`** commands (status, acknowledge, stop, live tuning) used by `signallab-ctl`. |
 | `apps/runtime/device.cpp` | **Least privilege**: `procmgr_ability()` keeps only the priority ability and locks the rest, the runtime drops to `qnxuser`, `setuid(0)` is refused. |
-| `src/core/log.cpp` | Events in QNX's **system log** (`slog2`); named threads (`rt-loop`, `telemetry`, `control`, `resmgr`) for `pidin`. |
+| `src/core/log.cpp` | Events in QNX's **system log** (`slog2`); named threads (`rt-loop`, `telemetry`, `control`, `dev-signallab` in the runtime, `resmgr` in the board) for `pidin`. |
 | `apps/studio/targetwizard.cpp` | Builds the target with the SDP's **`mkqnximage`** (x86_64, VirtualBox). |
 | `cmake/toolchains/qnx.cmake`, `scripts/build-qnx.cmd`, `scripts/qnx-test.cmd` | The QNX 8.0 cross build (x86_64 and aarch64le) and the test suite that runs on the target. |
 
@@ -95,8 +96,9 @@ the programs. **Compare** runs a pipeline on Windows and QNX and shows they agre
 
 - *What you designed is what runs*: the Compare page and the test suite show Windows and QNX
   agreeing to floating-point rounding, on every output.
-- Three independent layers of safety: the engine's safe state, a kernel timeout on the sensor
-  read, and a board watchdog that does not depend on the runtime.
+- Three independent layers of safety: the engine's safe state, a bounded wait on every sensor read
+  (a kernel timeout on the board's sensor), and a board watchdog that does not depend on the
+  runtime.
 - Real data, scored honestly: two live demos and four projects on public data sets.
 - A codelab that teaches QNX 8.0 along the way: `mkqnximage`, `pidin`, `slog2info`,
   `SCHED_FIFO`, resource managers and `devctl()`.

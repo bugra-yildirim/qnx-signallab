@@ -7,8 +7,8 @@
 > the sensor sends bad data, or nothing at all?*
 
 **You will learn** how a real-time loop reads rows from the network with sequence numbers, how a
-kernel timeout on a blocking read turns a silent sensor into a safe state, and why the safe state
-comes from rules, not from the model.
+read that waits only for a bounded time turns a silent sensor into a safe state, and why the safe
+state comes from rules, not from the model.
 
 **The data.** The Skoltech Anomaly Benchmark (SKAB), experiment `valve1/1`: a water-circulation
 rig with vibration, current, pressure, temperature, voltage and flow, one row per second, with a
@@ -100,10 +100,14 @@ data stopped* in the **Safety** tile. The board's watchdog does not trip: the lo
 its own rule brings the safe state.
 
 > **Why (QNX):** the dangerous failure of a monitoring system is data that stops quietly: the last
-> value keeps looking normal. SignalLab's loop never waits for ever. A blocking read on QNX can
-> carry a **kernel timeout** (`TimerTimeout()` on the send and reply states): when it expires,
-> the kernel unblocks the loop, which then knows the sensor is silent. The sequence numbers
-> count lost, repeated and late rows as well.
+> value keeps looking normal. SignalLab's loop never waits for ever. Here the **UDP rows** source
+> waits for the next row only as long as its **Timeout** (1 s, a `select()` with a time limit):
+> when nothing arrives, the read returns, the loop knows the sensor is silent and its rule brings
+> the safe state, while the loop itself keeps running (so the board's watchdog stays quiet). The
+> sequence numbers count lost, repeated and late rows as well. The virtual I/O board's own sensor
+> (the fan pipelines' **Sensor stall** fault) gets the same guard from QNX itself: its blocking
+> read, a message to the board's resource manager, carries a **kernel timeout** (`TimerTimeout()`
+> on the send and reply states), and the board's `io_unblock` handler releases it.
 
 2. **Export events…** saves the run's events as CSV; **Stop** ends the run.
 
@@ -130,8 +134,9 @@ to floating-point rounding.
 - Rows from the network, with sequence numbers, feed a real-time loop on QNX.
 - A PyTorch model in ONNX runs on QNX in SignalLab's own interpreter, and its false alarms show
   why it only advises.
-- Bad data and a silent sensor bring the safe state through the runtime's rules; a kernel timeout
-  on the blocking read makes the silent sensor detectable.
+- Bad data and a silent sensor bring the safe state through the runtime's rules; a read that waits
+  only for a bounded time makes the silent sensor detectable (on the board's sensor, a QNX kernel
+  timeout).
 - `signallab-ctl ack` acknowledges through `devctl()`; Windows and QNX make the same decisions.
 
 Next: [3. Your own rule](03-your-own-rule.md)

@@ -17,7 +17,7 @@ talk over the network. In this codelab you design their monitoring on a Windows 
 |---|---|---|
 | [0. A QNX 8.0 target](00-qnx-target.md) | QNX SDP 8.0, a QNX 8.0 x86_64 virtual machine made with `mkqnximage`, SSH, SignalLab's programs on it | `mkqnximage`, the target over SSH, `uname`, `pidin`, resource managers under `/dev` |
 | [1. Before the Breakdown](01-before-the-breakdown.md) | A bearing monitor on real NASA run-to-failure data: early warning, critical alarm, LEDs, buzzer, drive | `SCHED_FIFO` priorities, threads in `pidin`, the system log (`slog2info`), a hardware-style watchdog |
-| [2. The Silent Sensor](02-the-silent-sensor.md) | A pump monitor fed over UDP, with an AI model as a maintenance advisory and a safe state for bad or missing data | kernel timeouts on a blocking read (`TimerTimeout`), the runtime as a resource manager (`/dev/signallab`, `devctl()`) |
+| [2. The Silent Sensor](02-the-silent-sensor.md) | A pump monitor fed over UDP, with an AI model as a maintenance advisory and a safe state for bad or missing data | network rows with sequence numbers and a bounded wait, the runtime as a resource manager (`/dev/signallab`, `devctl()`) |
 | [3. Your own rule](03-your-own-rule.md) | A rule of your own with the **Formula** block, its own LED, tuned while it runs | live tuning through `devctl()` with `signallab-ctl` |
 
 ## What you need

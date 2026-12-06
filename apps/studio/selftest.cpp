@@ -252,7 +252,15 @@ int runSelfTest(MainWindow& w, bool qnx) {
     for (const auto& f : ex.entryList({"*.slpipe.json"}, QDir::Files, QDir::Name)) {
         const bool opened = w.openExample(f);
         pump(50);
-        r.check(opened && pipe->validate().isEmpty(), "example " + f + " opens and is valid: " + statusText(pipe).left(80));
+        const QString problem = opened ? pipe->validate() : QString("not opened");
+        if (opened && problem.contains("cannot open")) {
+            // its recorded data is not on this PC (the installer brings only the Plant 07 demo data)
+            std::printf("SKIP  example %s: its data is not on this PC (python/tools/get_ims_data.py, "
+                        "get_project_data.py, or the installer's demo data)\n", f.toUtf8().constData());
+            std::fflush(stdout);
+            continue;
+        }
+        r.check(opened && problem.isEmpty(), "example " + f + " opens and is valid: " + statusText(pipe).left(80));
     }
     // An example as opened is unchanged: closing would not ask to save (verification F-032)
     r.check(!project->modified(), "an opened example is not marked as changed");
@@ -1586,7 +1594,15 @@ int runSelfTest(MainWindow& w, bool qnx) {
         // P3: SKAB, T-squared with its learned limit, 34 experiments
         const nlohmann::json sk = readJson(docs + "/skab.json");
         const QString skab = project->resolveDataFile("skab/valve1/1.csv");
-        if (!QFileInfo(skab).isAbsolute() || sk.is_null()) {
+        // all 34 experiments are needed; the installer's demo data has only valve1/1
+        bool allSkab = !sk.is_null() && sk.contains("files");
+        if (allSkab) {
+            for (const auto& f : sk["files"]) {
+                const QFileInfo fi(project->resolveDataFile("skab/" + QString::fromStdString(f.value("file", std::string()))));
+                if (!fi.isAbsolute() || !fi.exists()) allSkab = false;
+            }
+        }
+        if (!QFileInfo(skab).isAbsolute() || !allSkab) {
             std::printf("SKIP  project SKAB (run python/tools/get_project_data.py skab)\n");
         } else {
             {

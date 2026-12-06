@@ -35,14 +35,10 @@ rem Windows programs and their runtime
 copy /y "%WIN%\signallab-studio.exe" "%OUT%\" >nul || exit /b 1
 copy /y "%WIN%\signallab-runtime.exe" "%OUT%\" >nul || exit /b 1
 call "%SIGNALLAB_QT_DIR%\bin\windeployqt.exe" --release --no-translations --no-system-d3d-compiler --no-opengl-sw --no-compiler-runtime "%OUT%\signallab-studio.exe" >nul || exit /b 1
-rem The DirectX shader compiler Qt may load, from the newest Windows SDK (windeployqt finds it only
-rem inside a Visual Studio environment)
-set "DXC="
-for /d %%v in ("%ProgramFiles(x86)%\Windows Kits\10\bin\10.*") do if exist "%%v\x64\dxcompiler.dll" set "DXC=%%v\x64"
-if not "%DXC%"=="" (
-  copy /y "%DXC%\dxcompiler.dll" "%OUT%\" >nul
-  copy /y "%DXC%\dxil.dll" "%OUT%\" >nul
-)
+rem No DirectX shader compiler (dxcompiler.dll, dxil.dll): Studio uses Qt Widgets only (no Qt Quick,
+rem OpenGL or RHI), which never loads it; windeployqt adds it only inside a Visual Studio environment.
+if exist "%OUT%\dxcompiler.dll" del "%OUT%\dxcompiler.dll"
+if exist "%OUT%\dxil.dll" del "%OUT%\dxil.dll"
 copy /y "%SIGNALLAB_QT_DIR%\plugins\platforms\qoffscreen.dll" "%OUT%\platforms\" >nul
 rem MSVC runtime, app-local (allowed by the Visual Studio redistribution terms)
 set "CRT="

@@ -17,7 +17,9 @@ reach the target, and what runs on it.
 
    ![Install mode](images/00_01_install_mode.png)
 
-3. Accept SignalLab's licence (MIT), keep the folder and the shortcut, click **Install**, then
+3. Accept the licence (SignalLab's MIT licence, then BlackBerry's terms for the QNX programs in
+   `qnx-x86_64`: demonstration and evaluation only), keep the folder and the shortcut, click
+   **Install**, then
    **Finish** with *Start SignalLab Studio* ticked.
 
    ![Licence](images/00_02_license.png)

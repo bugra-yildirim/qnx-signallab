@@ -2,7 +2,7 @@
 
 QNX SignalLab is MIT-licensed (see `LICENSE`). It uses the following third-party software.
 
-## In the source tree (vendored, header-only, unmodified)
+## In the source tree (vendored, header-only; unmodified except a small pocketfft patch)
 
 | Component | Version | License | License file |
 |---|---|---|---|
@@ -60,7 +60,10 @@ The other data sets of [docs/PROJECTS.md](docs/PROJECTS.md) are downloaded by
 
 The example ONNX models in `examples/models/` were trained by SignalLab's tools: `cmapss_*` on
 C-MAPSS (U.S. Government Works), `hydraulic_*` on the UCI data (CC BY 4.0, attribution above),
-`fan_*` on SignalLab's simulator. No model trained on SKAB is distributed.
+`fan_*` on SignalLab's simulator, and `skab_convae.onnx` (the P-01 demo's autoencoder) on the first
+400 rows of SKAB experiment valve1/1 (`python/tools/project_skab_convae.py`). As it is derived from
+SKAB data, `skab_convae.onnx` is distributed under the GPL-3.0 with the SKAB attribution above, as a
+separate work alongside the MIT-licensed SignalLab.
 
 The QNX® Software Development Platform 8.0, the QNX target image and QNX tools are **not**
 part of this repository or the package. Building the QNX programs and the target VM requires

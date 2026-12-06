@@ -1,6 +1,8 @@
 # Third-party code
 
-Vendored, header-only, unmodified. Each directory keeps the upstream license file.
+Vendored, header-only, unmodified except pocketfft, which has a small SignalLab patch
+(`pocketfft/SIGNALLAB_PATCH.md`; the SHA-256 below is the upstream file's). Each directory keeps
+the upstream license file.
 
 | Library | Version | Source | License | SHA-256 of header |
 |---|---|---|---|---|

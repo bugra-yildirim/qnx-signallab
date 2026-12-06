@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — hackathon update (6 December 2026)
+
+The same version number; the GitHub release v2.0.0 contains these changes.
 
 **Plant 07 demos** ([PROJECTS.md](docs/PROJECTS.md#plant-07-the-live-demos))
 - Two assets on real data for the tutorials "Before the Breakdown" (M-01, NASA IMS bearing,
