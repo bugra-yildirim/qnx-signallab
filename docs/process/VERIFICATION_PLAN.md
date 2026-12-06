@@ -423,5 +423,5 @@ Nothing of the current setup is deleted.
 | V2 | Studio's target settings (`HKCU\Software\SignalLab\SignalLab Studio\target`: `host` = 192.168.56.11, `vm` = signallab-qnx-v) so `--selftest --qnx` uses the rebuilt VM; the key was empty before | Delete the `target` key at the end of the phase |
 | V3 | Additional build folders (AddressSanitizer, coverage) in the clean clone | Delete the folders |
 | V6, V12 | Folder `D:\SignalLab_Verify\v12\share\` (the package) shared read-only into the test VM as `slshare`; inside the VM (24 November): the package unpacked in `C:\SL`, Studio's window layout and log, the regional format set to Turkish; a temporary writable share `slout` → `D:\SignalLab_Verify\v12\out\` existed only while the VM ran | `VBoxManage sharedfolder remove signallab-wintest --name slshare`; restore the VM snapshot `clean-install` |
-| V8.6 | Done 2026-11-23/24: the Claude app kept the PC awake during the soak (no Windows setting changed); the soak ran 2 h 8 min (shortened by decision) | Ends by itself when the session goes idle |
+| V8.6 | Done 2026-11-23/24: the PC was kept awake during the soak (no Windows setting changed); the soak ran 2 h 8 min (shortened by decision) | Ends by itself when the session goes idle |
 | Optional | Packages in the user's Ubuntu VM, only with permission, after a snapshot | Restore the snapshot |
