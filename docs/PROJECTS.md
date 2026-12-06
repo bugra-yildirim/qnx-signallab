@@ -6,8 +6,11 @@ published ones. In every project:
 
 - the data is downloaded by `python/tools/get_project_data.py` (or `get_ims_data.py`) to
   `Documents\SignalLab\data` (the Documents folder Windows reports, also a redirected one, as
-  in Studio; another folder with `--out DIR` or the environment variable `SIGNALLAB_DATA`,
-  which the `project_*.py` scripts read as well); it is not part of the repository;
+  in Studio; another folder with the environment variable `SIGNALLAB_DATA`, which the
+  `project_*.py` scripts read as well, or with `--out DIR` for `get_project_data.py` and
+  `--csv-dir DIR` for `get_ims_data.py`); it is not part of the repository. The downloaded
+  archives are kept in `D:\datasets\<project>`: on a PC without a D: drive, set
+  `SIGNALLAB_DATASETS` to another folder (`get_ims_data.py`: `--dir DIR`);
 - the features, scores and predictions are computed by SignalLab's C++ engine
   (`signallab-runtime`), the same code that runs on QNX 8.0; Python trains the models and
   computes the metric with its published definition (`python/tools/project_*.py`);
@@ -99,8 +102,10 @@ The C++ classifiers give exactly ONNX Runtime's labels on all 2205 cycles.
 ([doi:10.34740/KAGGLE/DSV/1693952](https://doi.org/10.34740/KAGGLE/DSV/1693952),
 [github.com/waico/SKAB](https://github.com/waico/SKAB)). A water circulation rig with a pump:
 vibration, current, voltage, pressure, temperatures and flow at 1 Hz; 34 experiments with a
-labelled anomaly each (valve closures, leaks, rotor imbalance, cavitation, …). GPL-3.0: SignalLab
-uses the files from your disk and does not distribute them.
+labelled anomaly each (valve closures, leaks, rotor imbalance, cavitation, …). GPL-3.0: the projects use
+the files from your disk; the full data set is not distributed. The Windows installer carries one
+experiment of it (`valve1/1.csv`) for the P-01 demo, with its licence and notice
+([THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
 
 **Pipeline** `examples/skab_pump.slpipe.json`: `source.table` (one row = one second), Hotelling's
 T² (`detect.mahalanobis`) of the 8 sensors, and on the score: `detect.limit`, a limit learned
@@ -184,8 +189,10 @@ a sender silent for 1 s (`timeout_s`). On the QNX target the advisory, the bad d
 sensor timeout come as on Windows, and the decisions are the same, step by step.
 
 **Licences.** NASA IMS: U.S. Government work, from the NASA Prognostics Data Repository. SKAB:
-GPL-3.0. SignalLab downloads both to your disk (Documents\SignalLab\data) and does not
-distribute them.
+GPL-3.0. SignalLab downloads both to your disk (Documents\SignalLab\data); the full data
+sets are not distributed. The Windows installer carries the two excerpts the demos replay (the
+M-01 scenario from IMS test 2 and SKAB `valve1/1.csv`), with their notices
+([THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
 
 ## Reproducing
 

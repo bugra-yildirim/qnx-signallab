@@ -1,6 +1,6 @@
 # Write your own predictive-maintenance block
 
-**You will build** `detect.ewma`, an EWMA drift detector, as a SignalLab block: about 100 lines
+**You will build** `detect.my_ewma`, an EWMA drift detector, as a SignalLab block: about 100 lines
 of C++ that appear in Studio's catalogue with a generated settings panel, learn a healthy
 baseline, run in the simulator, and run unchanged in the real-time loop on QNX 8.0.
 
@@ -30,9 +30,12 @@ score = |ewma − μ| / (σ·√(λ / (2 − λ)))
 
 reads in "sigmas" like the z-score block, but for the average.
 
+SignalLab already ships an EWMA block (`detect.ewma`). You write your own under another id,
+`detect.my_ewma`: block ids must be unique, and the registry refuses an id registered twice.
+
 ## 2. The block's description
 
-Create `src/blocks/ewma.cpp`. A block starts with a static `info()`: an id, a category for the
+Create `src/blocks/my_ewma.cpp`. A block starts with a static `info()`: an id, a category for the
 catalogue, typed inputs and outputs, and parameters with ranges, units and help text. Studio
 builds the settings panel from this; the engine validates pipeline files against it.
 
@@ -52,13 +55,13 @@ namespace {
 
 using namespace sdk;
 
-class Ewma : public Block {
+class MyEwma : public Block {
 public:
     static BlockInfo info() {
         BlockInfo i;
-        i.id = "detect.ewma";
+        i.id = "detect.my_ewma";
         i.category = "Detect";
-        i.title = "EWMA drift";
+        i.title = "My EWMA drift";
         i.description = "Exponentially weighted moving average of a value, as a distance from its healthy "
                         "baseline in standard deviations of the average. Sensitive to slow drifts.";
         i.inputs = {{"in", PortType::Scalar, "value to watch (or a feature)", {PortType::Features}}};
@@ -138,20 +141,21 @@ The engine's `fit()` feeds healthy steps to every fittable block and stores what
 `fit_end()` returns under `params.learned`; `configure()` reads it back (step 3).
 
 ```cpp
-    void fit_begin() override { sum_ = sq_ = 0.0; n_ = 0; }
+    void fit_begin() override { fit_mean_ = fit_m2_ = 0.0; n_ = 0; }
 
     void fit_accumulate(const Buffer* const* in) override {
+        // Welford's update: stable for any offset (the sum of squares minus n times the squared
+        // mean loses its digits when the mean is large compared with the spread).
         const double x = in[0]->data[index_];
-        sum_ += x;
-        sq_ += x * x;
         ++n_;
+        const double d = x - fit_mean_;
+        fit_mean_ += d / static_cast<double>(n_);
+        fit_m2_ += d * (x - fit_mean_);
     }
 
     nlohmann::json fit_end() override {
-        if (n_ < 2) throw ConfigError("detect.ewma needs at least 2 frames to fit");
-        const double n = static_cast<double>(n_);
-        const double m = sum_ / n;
-        return {{"mean", m}, {"std", std::sqrt(std::max(0.0, (sq_ - n * m * m) / (n - 1.0)))}};
+        if (n_ < 2) throw ConfigError("detect.my_ewma needs at least 2 frames to fit");
+        return {{"mean", fit_mean_}, {"std", std::sqrt(fit_m2_ / static_cast<double>(n_ - 1))}};
     }
 
 private:
@@ -160,13 +164,13 @@ private:
     nlohmann::json learned_;
     bool fitted_ = false;
     std::size_t index_ = 0;
-    double sum_ = 0, sq_ = 0;
+    double fit_mean_ = 0, fit_m2_ = 0;
     long long n_ = 0;
 };
 
 }  // namespace
 
-void register_ewma(sdk::Registry& r) { r.add(Ewma::info(), &sdk::create<Ewma>); }
+void register_my_ewma(sdk::Registry& r) { r.add(MyEwma::info(), &sdk::create<MyEwma>); }
 
 }  // namespace blocks
 }  // namespace signallab
@@ -176,18 +180,18 @@ void register_ewma(sdk::Registry& r) { r.add(Ewma::info(), &sdk::create<Ewma>); 
 
 Three one-line changes:
 
-- `src/blocks/blocks_internal.hpp`: `void register_ewma(sdk::Registry& r);`
-- `src/blocks/builtin.cpp`, in `register_builtin_blocks()`: `register_ewma(registry);`
-- `CMakeLists.txt`, in `add_library(signallab_core ...)`: `src/blocks/ewma.cpp`
+- `src/blocks/blocks_internal.hpp`: `void register_my_ewma(sdk::Registry& r);`
+- `src/blocks/builtin.cpp`, in `register_builtin_blocks()`: `register_my_ewma(registry);`
+- `CMakeLists.txt`, in `add_library(signallab_core ...)`: `src/blocks/my_ewma.cpp`
 
 ```bat
 scripts\build-windows.cmd windows-release
-build\windows-release\signallab-runtime.exe blocks | findstr detect.ewma
+build\windows-release\signallab-runtime.exe blocks | findstr detect.my_ewma
 ```
 
 ## 7. Test it
 
-Add `tests/unit/test_ewma.cpp` (and list it under `add_executable(signallab_tests ...)`): a
+Add `tests/unit/test_my_ewma.cpp` (and list it under `add_executable(signallab_tests ...)`): a
 generated signal, `features.time`, and the new block. Healthy, the score stays small; with 2 %
 more vibration, which a single frame cannot distinguish from noise, the average clearly drifts.
 
@@ -200,14 +204,14 @@ more vibration, which a single frame cannot distinguish from noise, the average 
 using namespace signallab;
 using nlohmann::json;
 
-TEST_CASE("EWMA drift: quiet on the baseline, rises when the value drifts") {
+TEST_CASE("My EWMA drift: quiet on the baseline, rises when the value drifts") {
     auto make = [](double amp) {
         return json{{"format", engine::kPipelineFormat},
                     {"blocks", {{{"id", "src"}, {"type", "source.generator"},
                                  {"params", {{"fs", 3200}, {"frame_size", 512}, {"tone_freqs_hz", {50}},
                                              {"tone_amps", {amp}}, {"noise_std", 0.05}}}},
                                 {{"id", "stats"}, {"type", "features.time"}, {"inputs", {{"in", "src.out"}}}},
-                                {{"id", "drift"}, {"type", "detect.ewma"}, {"params", {{"feature", "rms"}}},
+                                {{"id", "drift"}, {"type", "detect.my_ewma"}, {"params", {{"feature", "rms"}}},
                                  {"inputs", {{"in", "stats.out"}}}}}}};
     };
     engine::Engine e(blocks::builtin_registry());
@@ -233,20 +237,20 @@ TEST_CASE("EWMA drift: quiet on the baseline, rises when the value drifts") {
 ```
 
 ```bat
-build\windows-release\signallab_tests.exe -tc="EWMA*"
+build\windows-release\signallab_tests.exe -tc="My EWMA*"
 ```
 
 ## 8. Use it in Studio
 
 Start `build\windows-release\signallab-studio.exe`. The block is already in the catalogue
-under **Detect → EWMA drift**, with a settings panel generated from `info()`:
+under **Detect → My EWMA drift**, with a settings panel generated from `info()`:
 
 1. **File → Open example → fan_live.slpipe.json**, select the `stats` block.
-2. Double-click **EWMA drift**: it is inserted after `stats` and wired to `stats.out`.
-3. Set **Feature** to `rms`; the pipeline validates immediately.
-4. Point the `alarm` block's input at `ewma.score` (its threshold is in sigmas, as before).
+2. Double-click **My EWMA drift**: it is inserted after `stats` and wired to `stats.out`.
+3. Set **Block id** to `drift` (Enter) and **Feature** to `rms`, then **Save**.
+4. Point the `alarm` block's input at `drift.score` (its threshold is in sigmas, as before).
 5. **Learn baseline**, then **Run on Windows (simulated board)** with an injected imbalance,
-   and plot `ewma.score`.
+   and plot `drift.score`.
 
 ## 9. Run it on QNX
 

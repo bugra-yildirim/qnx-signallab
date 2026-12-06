@@ -88,12 +88,23 @@ copy /y README.md "%OUT%\" >nul || exit /b 1
 copy /y CHANGELOG.md "%OUT%\" >nul || exit /b 1
 copy /y LICENSE "%OUT%\LICENSE.txt" >nul || exit /b 1
 copy /y THIRD_PARTY_NOTICES.md "%OUT%\" >nul || exit /b 1
-for %%f in (STUDIO PROTOCOL BLOCK_SDK DSP_CONTRACT WRITE_A_BLOCK PYTHON_BLOCKS REAL_DATA ONNX PROJECTS) do copy /y docs\%%f.md "%OUT%\docs\" >nul
+for %%f in (STUDIO PROTOCOL BLOCK_SDK DSP_CONTRACT WRITE_A_BLOCK PYTHON_BLOCKS REAL_DATA ONNX PROJECTS ALGORITHM_ANALYSIS) do copy /y docs\%%f.md "%OUT%\docs\" >nul
 copy /y docs\images\*.png "%OUT%\docs\images\" >nul
 rem the video's cover, linked from the README
 mkdir "%OUT%\docs\devpost"
 copy /y docs\devpost\cover.png "%OUT%\docs\devpost\" >nul || exit /b 1
 copy /y docs\images\*.svg "%OUT%\docs\images\" >nul 2>nul
+rem What the README links to, so that its links work in the package too: the codelab, the video
+rem script, the ADRs, the licence under its repository name and the QNX EULA where it is in the repository
+mkdir "%OUT%\docs\codelab\images" "%OUT%\docs\adr" "%OUT%\installer"
+copy /y docs\codelab\*.md "%OUT%\docs\codelab\" >nul || exit /b 1
+copy /y docs\codelab\images\*.png "%OUT%\docs\codelab\images\" >nul || exit /b 1
+copy /y docs\VIDEO_SCRIPT.md "%OUT%\docs\" >nul || exit /b 1
+copy /y docs\adr\*.md "%OUT%\docs\adr\" >nul || exit /b 1
+copy /y LICENSE "%OUT%\LICENSE" >nul || exit /b 1
+copy /y installer\QNX_EULA.txt "%OUT%\installer\" >nul || exit /b 1
+rem links to files the package does not have (sources, planning documents) point to the repository on GitHub
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\package_links.ps1 -Out "%OUT%" || exit /b 1
 copy /y third_party\pocketfft\LICENSE.md "%OUT%\licenses\pocketfft-LICENSE.md" >nul
 copy /y third_party\nlohmann_json\LICENSE.MIT "%OUT%\licenses\nlohmann_json-LICENSE.MIT" >nul
 copy /y third_party\doctest\LICENSE.txt "%OUT%\licenses\doctest-LICENSE.txt" >nul

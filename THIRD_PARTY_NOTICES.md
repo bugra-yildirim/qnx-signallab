@@ -14,11 +14,11 @@ Details and checksums: `third_party/README.md`.
 
 ## In the Windows package only
 
-**Qt 6.8.3** (Qt Core, Gui, Widgets, Network, Svg and their plugins), © The Qt Company Ltd and
+**Qt 6.8.3** (Qt Core, Gui, Widgets, Network, Concurrent, Svg and their plugins), © The Qt Company Ltd and
 other contributors, used under the **GNU Lesser General Public License v3** (LGPL-3.0).
 SignalLab Studio links to the unmodified Qt libraries dynamically; the Qt DLLs and plugins in
 the package can be replaced by any compatible Qt 6.8 build. The Qt source code is available at
-https://download.qt.io/official_releases/qt/6.8/6.8.3/ and licensing information at
+https://download.qt.io/archive/qt/6.8/6.8.3/ and licensing information at
 https://www.qt.io/licensing/. The license texts are in the package's `licenses/` folder
 (LGPL-3.0 and the GPL-3.0 it builds on; source: `third_party/qt/`).
 

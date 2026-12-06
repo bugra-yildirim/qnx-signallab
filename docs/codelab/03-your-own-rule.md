@@ -61,15 +61,28 @@ the machine and a model that knows the data complement each other.
 ## 3.4 Tune it while it runs
 
 The threshold is a *tunable* parameter: it can change on the running loop, without a redeploy.
+Note what it acts on: the formula's output, 1 while the flow is below 31 and 0 otherwise. A
+threshold above 1 therefore switches the rule off, and 0.5 switches it on again.
 
-1. In Studio, **Tune while running** on the Live page: choose `rule · threshold`, enter a value,
-   **Apply**.
-2. Or on the target, through the runtime's resource manager:
+1. **Deploy and run** again and **Start feed**. Before the valve fault (about 55 s in), set the
+   threshold to 2: in Studio, **Tune while running** on the Live page, `rule · threshold`, `2`,
+   **Apply**. Or on the target, through the runtime's resource manager:
+
+   ```sh
+   /data/signallab/bin/signallab-ctl set rule threshold 2
+   /data/signallab/bin/signallab-ctl status
+   ```
+
+   **What you should see:** the valve fault comes and the AI advisory lights GPIO22, but GPIO24
+   stays off: the rule cannot fire.
+2. While the flow is still low (the fault lasts until about 97 s), set it back:
 
    ```sh
    /data/signallab/bin/signallab-ctl set rule threshold 0.5
-   /data/signallab/bin/signallab-ctl status
    ```
+
+   **What you should see:** two rows later the rule fires, and GPIO24 lights and stays on
+   (latched) until you acknowledge it.
 
 > **Why (QNX):** `signallab-ctl` sends a `devctl()` to `/dev/signallab/ctl`, a path that the
 > running `signallab-runtime` serves as a QNX resource manager. The loop picks the new value up

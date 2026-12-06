@@ -80,7 +80,8 @@ inside the target, **Target** to manage it. Bottom left, the target's state: no 
 3. Every line under **What is needed** should be a green ✓. A red ✗ says what to do; without an
    SSH key, click **Create key**.
 4. Keep the defaults (name `signallab-qnx`, address `192.168.56.10`, 2 CPUs, 1024 MB, a 512 MB
-   data partition) and click **Create target**. Wait for **Done.** in the log (2–5 minutes).
+   data partition) and click **Create target**. The picture above was taken on a PC that already
+   had a target, so it shows another name and address; the rest of the codelab uses the defaults. Wait for **Done.** in the log (2–5 minutes).
 
 The wizard runs the SDP's `mkqnximage` to build a QNX 8.0 x86_64 VirtualBox image with your SSH
 public key in it, registers and starts the VM, restarts it once if its SSH server is not ready

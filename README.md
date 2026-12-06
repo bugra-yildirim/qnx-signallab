@@ -226,7 +226,7 @@ Example pipelines (`examples/*.slpipe.json`; each file carries a longer descript
 | `udp_stream` | A vibration channel received over UDP (float32, 3200 Hz) from a data logger or `signallab-runtime stream` ([PROTOCOL.md](docs/PROTOCOL.md)) |
 | `ims_bearing` | NASA IMS bearing run to failure: envelope band, Mahalanobis, alarm 67 h ahead ([REAL_DATA.md](docs/REAL_DATA.md)) |
 | `cmapss_rul` | NASA C-MAPSS turbofan: an LSTM (ONNX) predicts the remaining cycles ([PROJECTS.md](docs/PROJECTS.md)) |
-| `hydraulic` | UCI hydraulic rig: one gradient-boosting classifier per component (ONNX) |
+| `hydraulic` | UCI hydraulic rig: one classifier per component (ONNX), the better of LDA and gradient boosting on held-out cycles (LDA for cooler, valve and pump, gradient boosting for the accumulator) |
 | `skab_pump` | SKAB water pump: Hotelling's T² with a learned limit |
 | `skab_convae` | SKAB water pump in time: a 1-D convolutional autoencoder (ONNX) on 60 s windows |
 | `plant07_m01_bearing` | Live demo M-01: the NASA IMS bearing replayed live, early-warning and critical limits (over the whole test: 68 h and 58 h before the failure), LEDs, buzzer, drive ([PROJECTS.md](docs/PROJECTS.md#plant-07-the-live-demos)) |

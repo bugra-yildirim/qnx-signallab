@@ -79,8 +79,10 @@ what QNX is built for, and what SignalLab uses:
 - One Qt-free **C++17 core** (DSP, block SDK, pipeline engine, ONNX interpreter, a physical fan
   model), compiled with MSVC for Studio and with **QCC from QNX SDP 8.0** for the target. Studio is
   Qt 6 Widgets.
-- Every block is real-time safe: `prepare()` allocates, `process()` never does. A test replaces
-  `operator new` and fails any block that allocates in the loop.
+- The blocks of the real-time loop are real-time safe: `prepare()` allocates, `process()` never
+  does. A test replaces `operator new` and fails any of them that allocates in the loop. The one
+  exception is the CSV recorder (`output.recorder`), which writes files, is marked as not
+  real-time safe and is left out of that test.
 
 **Where QNX does the work:**
 
