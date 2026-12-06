@@ -69,8 +69,8 @@ copy /y examples\models\*.onnx "%OUT%\examples\models\" >nul || exit /b 1
 rem Tutorials (Help menu) and the same text as pages
 mkdir "%OUT%\examples\tutorials"
 copy /y examples\tutorials\*.md "%OUT%\examples\tutorials\" >nul || exit /b 1
-mkdir "%OUT%\docs	utorials"
-copy /y docs	utorials\*.md "%OUT%\docs	utorials\" >nul || exit /b 1
+mkdir "%OUT%\docs\tutorials"
+copy /y docs\tutorials\*.md "%OUT%\docs\tutorials\" >nul || exit /b 1
 mkdir "%OUT%\python\signallab"
 copy /y python\signallab\*.py "%OUT%\python\signallab\" >nul || exit /b 1
 copy /y python\requirements.lock.txt "%OUT%\python\" >nul || exit /b 1
@@ -90,6 +90,9 @@ copy /y LICENSE "%OUT%\LICENSE.txt" >nul || exit /b 1
 copy /y THIRD_PARTY_NOTICES.md "%OUT%\" >nul || exit /b 1
 for %%f in (STUDIO PROTOCOL BLOCK_SDK DSP_CONTRACT WRITE_A_BLOCK PYTHON_BLOCKS REAL_DATA ONNX PROJECTS) do copy /y docs\%%f.md "%OUT%\docs\" >nul
 copy /y docs\images\*.png "%OUT%\docs\images\" >nul
+rem the video's cover, linked from the README
+mkdir "%OUT%\docs\devpost"
+copy /y docs\devpost\cover.png "%OUT%\docs\devpost\" >nul || exit /b 1
 copy /y docs\images\*.svg "%OUT%\docs\images\" >nul 2>nul
 copy /y third_party\pocketfft\LICENSE.md "%OUT%\licenses\pocketfft-LICENSE.md" >nul
 copy /y third_party\nlohmann_json\LICENSE.MIT "%OUT%\licenses\nlohmann_json-LICENSE.MIT" >nul
