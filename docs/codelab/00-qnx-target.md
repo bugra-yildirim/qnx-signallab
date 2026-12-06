@@ -7,7 +7,8 @@
 > target that runs in a virtual machine on the same PC.
 
 **You will learn** how a QNX 8.0 target image is built from the SDP with `mkqnximage`, how to
-reach the target, and what runs on it.
+reach the target, and what runs on it. If a step does not work as described, see
+[If something goes wrong](troubleshooting.md).
 
 ## 0.1 Install SignalLab
 

@@ -1,6 +1,6 @@
 # 4. Your own QNX program
 
-`LIVE QNX EXECUTION` · *about 20 minutes*
+`LIVE QNX EXECUTION` · *about 25 minutes*
 
 > The control room wants a second, independent watcher on the controller: a small program that
 > reports every change of the bearing monitor's state. It must not be able to slow the monitor
@@ -64,10 +64,12 @@ a QNX 8.0 x86_64 program, built on Windows.
 
 `LIVE QNX EXECUTION` `RECORDED DATA REPLAY`
 
-1. Copy the program to the target (the `signallab-qnx` name is the SSH entry of part 0.6):
+1. Copy the program to the target (the `signallab-qnx` name is the SSH entry of part 0.6) and
+   make it executable there (`scp` copies a file from Windows without its execute permission):
 
    ```bat
    scp plant_watch signallab-qnx:/data/
+   ssh signallab-qnx chmod +x /data/plant_watch
    ```
 
 2. In Studio, open **plant07_m01_bearing** and **Deploy and run** it on the QNX target, as in
@@ -103,7 +105,47 @@ you start), mostly in `NANOSLEEP`; the runtime's `rt-loop` at `20f` (`SCHED_FIFO
 > thread answers. A crash of the watcher cannot touch the monitor: it is another process, in its
 > own address space. That is the microkernel's fault isolation, used on purpose.
 
-## 4.4 Your turn
+## 4.4 See the connection and the channels
+
+`LIVE QNX EXECUTION`
+
+The messages of 4.1 leave traces that you can look at. While the watcher runs, open a shell on
+the target (`ssh signallab-qnx`) and look at both ends:
+
+```sh
+pidin -p plant_watch fds                         # the watcher's files and connections
+pidin -p signallab-runtime channels              # where the runtime's threads receive messages
+pidin -p signallab-runtime -F "%b %h %p %J %B"   # its threads: id, name, priority, state, blocked on
+```
+
+**What you should see** (your process ids differ; shortened):
+
+```
+     pid name
+  761878 data/plant_watch
+           3  745490 r-        0 /dev/signallab/status
+
+  745490   1 nallab/bin/signallab-runtime
+                00000001: flags 00001000 PulseQ 0 SendQ 0 ReceiveQ 1 ReplyQ 0 Type -
+                00000002: flags 0000004a PulseQ 0 SendQ 0 ReceiveQ 1 ReplyQ 0 Type -
+
+tid thread name          prio STATE          Blocked
+  1 rt-loop               20f RECEIVE        1
+  2 control               18f SIGWAITINFO
+  3 telemetry             18f NANOSLEEP
+  4 dev-signallab         10f RECEIVE        2
+```
+
+> **Why (QNX):** the watcher's file descriptor 3 is a *connection* to another process: the
+> second number is the process id of `signallab-runtime`, the server that `open()` found for
+> `/dev/signallab/status`. On the other end, the runtime has two *channels*, the places where its
+> threads wait for messages. On channel 1, `rt-loop` waits for the pulse of its timer, one per
+> frame (a QNX timer that sends a pulse, received with `MsgReceivePulse()`). On channel 2,
+> `dev-signallab` waits for the messages to `/dev/signallab`, your `devctl()` among them. Both
+> threads are `RECEIVE` blocked: they use no CPU until a pulse or a message arrives, and each
+> arrival makes exactly the thread that waits for it ready to run.
+
+## 4.5 Your turn
 
 - Watch faster: `ssh signallab-qnx "/data/plant_watch 100"`.
 - Run the pump of part 2 and inject bad data: the watcher prints *SAFE STATE* with its cause.
@@ -117,9 +159,13 @@ you start), mostly in `NANOSLEEP`; the runtime's `rt-loop` at `20f` (`SCHED_FIFO
   and run it.
 - A path under `/dev` can be a running program: a resource manager. `open()` and `devctl()` on it
   are QNX messages, answered by that program.
+- `pidin` shows both ends: the client's connection (`fds`) and the server's channels
+  (`channels`), with the threads that are `RECEIVE` blocked on them.
 - Priorities and separate processes let a helper program share the controller with a real-time
   loop without endangering it.
 
 **Congratulations:** you designed two monitors on Windows, ran them in real time on QNX 8.0,
-showed that they fail safe, and wrote a QNX program of your own next to them. Back to the
+showed that they fail safe, and wrote a QNX program of your own next to them. To stop and remove
+everything, see [When you are done](index.md#when-you-are-done); to go further, the
+[QNX documentation](index.md#learn-more-in-the-qnx-documentation). Back to the
 [overview](index.md).

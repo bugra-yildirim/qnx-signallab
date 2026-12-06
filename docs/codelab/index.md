@@ -2,6 +2,10 @@
 
 *A codelab in five parts. About 2.5 hours, most of it waiting for downloads in part 0.*
 
+**Level:** intermediate. You should be at home in a terminal and able to read a little C; you do
+not need to know QNX. **Video (2:42):** [SignalLab on QNX 8.0](https://youtu.be/Wiy595N5u6M)
+shows what you will build, running on the target.
+
 You are the reliability and embedded-systems engineer of a small plant ("Plant 07"). Two machines
 need watching: a motor bearing that sometimes fails without warning, and a water pump whose sensors
 talk over the network. In this codelab you design their monitoring on a Windows PC with
@@ -19,7 +23,9 @@ talk over the network. In this codelab you design their monitoring on a Windows 
 | [1. Before the Breakdown](01-before-the-breakdown.md) | A bearing monitor on real NASA run-to-failure data: early warning, critical alarm, LEDs, buzzer, drive | `SCHED_FIFO` priorities, threads in `pidin`, the system log (`slog2info`), a hardware-style watchdog |
 | [2. The Silent Sensor](02-the-silent-sensor.md) | A pump monitor fed over UDP, with an AI model as a maintenance advisory and a safe state for bad or missing data | network rows with sequence numbers and a bounded wait, the runtime as a resource manager (`/dev/signallab`, `devctl()`) |
 | [3. Your own rule](03-your-own-rule.md) | A rule of your own with the **Formula** block, its own LED, tuned while it runs | live tuning through `devctl()` with `signallab-ctl` |
-| [4. Your own QNX program](04-your-own-qnx-program.md) | A small C program, built with `qcc` on Windows, that watches the running monitor from the target | `qcc`, message passing with `open()` and `devctl()` on a resource manager, priorities and process isolation |
+| [4. Your own QNX program](04-your-own-qnx-program.md) | A small C program, built with `qcc` on Windows, that watches the running monitor from the target | `qcc`, message passing with `open()` and `devctl()` on a resource manager, connections and channels in `pidin`, priorities and process isolation |
+
+When something does not work as described: [If something goes wrong](troubleshooting.md).
 
 ## What you need
 
@@ -59,3 +65,26 @@ Every page of the codelab marks it with a tag:
   ([THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
 
 Start with [part 0](00-qnx-target.md).
+
+## When you are done
+
+1. In Studio, **Stop** the run on the **Live** page and **Stop VM** on the **Target** page.
+2. To remove the target: in VirtualBox, right-click the VM (`signallab-qnx`), **Remove…**,
+   **Delete all files**; then delete its folder `Documents\SignalLab\qnx_vm\signallab-qnx`.
+   Remove the `Host signallab-qnx` entry from `%USERPROFILE%\.ssh\config` and run
+   `ssh-keygen -R 192.168.56.10`.
+3. To turn the Windows hypervisor on again (for WSL 2, Docker Desktop or Hyper-V): in a Command
+   Prompt as administrator `bcdedit /set hypervisorlaunchtype auto`, then **Restart** Windows.
+4. To remove SignalLab: **Settings → Apps → SignalLab 2.0.0 → Uninstall**. QNX SDP 8.0 is
+   removed with QNX Software Center, if you no longer need it.
+
+## Learn more in the QNX documentation
+
+| Topic | Where it is used here |
+|---|---|
+| [The QNX OS microkernel](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel.html) and [interprocess communication](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/ipc.html) | Why the loop, the board and your watcher are separate processes (parts 1 and 4) |
+| [Thread scheduling](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_SCHEDULING.html), [`sched_setscheduler()`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sched_setscheduler.html) | The loop at `SCHED_FIFO` 20 and the priority experiment (part 1.8) |
+| [Message passing](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.getting_started/topic/s1_msg.html), [`MsgSend()`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html), [`TimerTimeout()`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html) | `devctl()` as a message (part 4), the board sensor's kernel timeout (part 2.4) |
+| [Resource managers](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.getting_started/topic/s1_resmgr.html), [What is a resource manager?](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/overview.html), [`devctl()`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/devctl.html) | `/dev/signallab`, `/dev/vboard`, `/dev/gpio` (parts 2 to 4) |
+| [`mkqnximage`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html), [`qcc`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html) | Building the target image (part 0) and your program (part 4) |
+| [`pidin`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/pidin.html), [`slog2info`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/slog2info.html) | Looking inside the target (parts 0.6, 1.8 and 4.4) |
