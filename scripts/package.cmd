@@ -66,11 +66,11 @@ copy /y examples\blocks\*.* "%OUT%\examples\blocks\" >nul || exit /b 1
 rem Example ONNX models
 mkdir "%OUT%\examples\models"
 copy /y examples\models\*.onnx "%OUT%\examples\models\" >nul || exit /b 1
-rem Tutorials (Help menu) and the same text as codelabs
+rem Tutorials (Help menu) and the same text as pages
 mkdir "%OUT%\examples\tutorials"
 copy /y examples\tutorials\*.md "%OUT%\examples\tutorials\" >nul || exit /b 1
-mkdir "%OUT%\docs\codelabs"
-copy /y docs\codelabs\*.md "%OUT%\docs\codelabs\" >nul || exit /b 1
+mkdir "%OUT%\docs	utorials"
+copy /y docs	utorials\*.md "%OUT%\docs	utorials\" >nul || exit /b 1
 mkdir "%OUT%\python\signallab"
 copy /y python\signallab\*.py "%OUT%\python\signallab\" >nul || exit /b 1
 copy /y python\requirements.lock.txt "%OUT%\python\" >nul || exit /b 1

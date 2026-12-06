@@ -391,7 +391,7 @@ Open them from the Start page (*Learn*), **Help → Tutorials** or the HOME tool
 
 Each tutorial is one Markdown file in `examples/tutorials/` (format in
 [ADR-007](adr/007-tutorials.md)). The same text, without the step settings, is in
-[docs/codelabs](codelabs/index.md) for reading outside Studio. The selftest runs every tutorial
+[docs/tutorials](tutorials/index.md) for reading outside Studio. The selftest runs every tutorial
 with **Do it for me** and checks that each step completes, so a tutorial cannot silently drift
 from the user interface.
 
@@ -405,7 +405,7 @@ from the user interface.
 | `--make-example-models` | retrain the shipped AI blocks (`examples/blocks/*.model.json`) on `fan_monitor`'s features |
 | `--make-example-onnx` | train the example ONNX models (`examples/models/*.onnx`) with PyTorch on data from the simulated board (needs `python/requirements-examples.txt`) |
 | `--demo [--qnx] [--demo-grab DIR]` | the guided demo (as on the Start page), exits at the end; `--demo-grab` saves a frame every 10 s |
-| `--export-codelabs DIR` | write the tutorials as Markdown codelabs (`docs/codelabs` is generated this way) |
+| `--export-codelabs DIR` | write the tutorials as Markdown codelabs (`docs/tutorials` is generated this way) |
 | `--qnx-experiment` | run only the QNX page's priority experiment with `fan_monitor` and print both runs (development) |
 | `--light` / `--dark` | the light or dark theme, whatever the preference |
 

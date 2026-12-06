@@ -44,7 +44,7 @@
   the target. A step completes when its condition holds; the panel then moves on by itself.
   Progress is saved per tutorial.
 - `signallab-studio --export-codelabs DIR` writes the same tutorials as plain Markdown codelabs
-  (settings lines removed). `docs/codelabs/` is generated this way.
+  (settings lines removed). `docs/tutorials/` is generated this way.
 - The selftest runs every tutorial with **Do it for me** on each step and checks that the
   step's target exists when the step starts and that its condition then holds. A tutorial that
   no longer matches the UI fails the test. Tutorials that need Python or the QNX target

@@ -41,7 +41,7 @@ watches it, step by step.
 | **Live on QNX** | Deploy, learn a healthy baseline on the target, watch vibration, spectrum, anomaly score, speed and RUL; inject faults (imbalance, bearing defect, wear, sensor stall); measure the alarm reaction time on the board's clock. **Tune thresholds while running**, without a redeploy (also `signallab-ctl set` and `devctl`). Feed a pipeline from a **UDP stream** (a data logger, or `signallab-runtime stream` replaying a recording) or play a recording back in real time. |
 | **QNX target in one click** | **Target → Create QNX target…** checks the PC (VirtualBox and its host-only network, the Windows hypervisor, the QNX SDP with `mkqnximage`, OpenSSH and the SSH key), builds a QNX 8.0 x86_64 VM with the SDP, boots it and installs the programs. **Start VM** says when the Windows hypervisor is on and offers to discard a saved state VirtualBox refuses. |
 | **Windows ↔ QNX comparison** | The same pipeline and fault scenario on both platforms, every output compared step by step: *what you designed is what runs*. |
-| **Tutorials** | Eight step-by-step tutorials inside Studio: the part of the window to use is highlighted, each step completes when you did it, **Do it for me** does it for you. The automated UI test runs every tutorial, so they stay correct. The same text as [pages](docs/codelabs/index.md). |
+| **Tutorials** | Eight step-by-step tutorials inside Studio: the part of the window to use is highlighted, each step completes when you did it, **Do it for me** does it for you. The automated UI test runs every tutorial, so they stay correct. The same text as [pages](docs/tutorials/index.md). |
 | **QNX view** | The target's SignalLab threads with scheduling policy and priority (`pidin`), the runtime as a QNX service (`/dev/signallab`, its user and abilities), the QNX system log (`slog2`), a one-click priority-under-load experiment, and a **timing trace** from QNX's system profiler: one step of the loop on the CPUs, its wake-up latency and preemptions. |
 
 ## Why QNX
@@ -120,7 +120,7 @@ user, without administrator rights, and adds SignalLab Studio to the Start menu)
 data of the Plant 07 tutorials (excerpts of NASA IMS and SKAB, `examples\data\README.txt`).
 The quickest way in is a tutorial: **Help → Tutorials** (F1) or *Learn* on the Start page. Each
 step highlights where to click, and **Do it for me** does it
-([the same tutorials as pages](docs/codelabs/index.md), to read them without Studio). Or by hand:
+([the same tutorials as pages](docs/tutorials/index.md), to read them without Studio). Or by hand:
 Choose **Live → Run on: Windows simulator → Deploy and run**, then apply **Wear rate** and
 **Wear growth** under *Fault scenarios*: the anomaly alarm rises, the remaining useful life
 counts down and the maintenance LED lights. Every page except the QNX parts works this way.
