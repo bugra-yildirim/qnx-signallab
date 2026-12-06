@@ -16,7 +16,7 @@ failure of bearing 1**.
 The data is not in the repository. Prepare it with:
 
 ```bat
-.venv\Scripts\python python\tools\get_ims_data.py --dir %USERPROFILE%\datasets\ims
+.venv\Scripts\python python\tools\get_ims_data.py --dir "%USERPROFILE%\datasets\ims"
 ```
 
 - downloads `IMS.zip` (1.06 GB) to the `--dir` folder (without `--dir`: `D:\datasets\ims`)

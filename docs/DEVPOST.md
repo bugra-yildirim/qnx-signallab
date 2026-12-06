@@ -80,9 +80,10 @@ what QNX is built for, and what SignalLab uses:
   model), compiled with MSVC for Studio and with **QCC from QNX SDP 8.0** for the target. Studio is
   Qt 6 Widgets.
 - The blocks of the real-time loop are real-time safe: `prepare()` allocates, `process()` never
-  does. A test replaces `operator new` and fails any of them that allocates in the loop. The one
-  exception is the CSV recorder (`output.recorder`), which writes files, is marked as not
-  real-time safe and is left out of that test.
+  does. A test replaces `operator new` and fails any block it runs that allocates in the loop. It
+  runs every built-in block except three: the CSV recorder (`output.recorder`), which writes files
+  and is marked as not real-time safe, and the two file sources (`source.recording`,
+  `source.rows`), which load their whole file in `prepare()`.
 
 **Where QNX does the work:**
 

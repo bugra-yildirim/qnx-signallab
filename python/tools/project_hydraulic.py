@@ -67,7 +67,7 @@ def pipeline(with_models: bool) -> dict:
             blocks.append({"id": t, "type": "ml.onnx", "inputs": {"in": "features.out"}, "params": {"onnx": {"name": f"hydraulic_{t}.onnx"}}})
     return {"format": "signallab.pipeline/1", "name": "hydraulic",
             "description": "Condition of a hydraulic test rig (UCI, Helwig et al. 2015): 11 sensors per 60 s load cycle, "
-                           "time-domain features, and one classifier (ONNX) per component, the better of LDA and gradient boosting on held-out cycles: cooler, valve, "
+                           "time-domain features, and one classifier (ONNX) per component, LDA or gradient boosting chosen by cross-validation on the training blocks: cooler, valve, "
                            "pump leakage, accumulator. One step = one cycle. Data: python/tools/get_project_data.py hydraulic",
             "blocks": blocks}
 
