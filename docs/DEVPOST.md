@@ -1,6 +1,6 @@
 # Devpost submission
 
-Paste-ready text for the submission form. Fill in the video link at the end when the video is on YouTube.
+Paste-ready text for the submission form.
 
 ---
 
@@ -152,6 +152,7 @@ with or endorsed by BlackBerry or QNX.
 **Links for the form**
 
 - Repository: `https://github.com/bugra-yildirim/qnx-signallab`
-- Video (YouTube, public): `<video URL>`
+- Video (YouTube, public): `https://youtu.be/Wiy595N5u6M`
+  (QNX parts for reviewers: 0:39–0:56 and 1:17–2:06)
 - Codelab / tutorial (Best Codelab bonus): `https://github.com/bugra-yildirim/qnx-signallab/blob/main/docs/codelab/index.md`
 - Build and run instructions: README, section *Try it* (QNX 8.0, VirtualBox x86_64 target, QNX SDP 8.0 QCC)

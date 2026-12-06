@@ -12,6 +12,8 @@ compare the outputs.
 
 ![SignalLab Studio, live on QNX 8.0: the M-01 bearing from the NASA IMS test reaches its critical limit; the alarm, the buzzer and both LEDs on the virtual I/O board are on](docs/images/studio_plant07_qnx.png)
 
+**Video (2:42):** [https://youtu.be/Wiy595N5u6M](https://youtu.be/Wiy595N5u6M): what SignalLab is, and SignalLab running live on QNX 8.0.
+
 **Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target, deploy a real-time
 monitoring loop on real data, prove that it fails safe, and write a QNX program of your own that
 watches it, step by step.
@@ -98,7 +100,7 @@ One Qt-free C++17 core (`src/`, `include/`) is compiled with MSVC for Studio and
 (GCC 12, libc++) for QNX. Blocks, the pipeline format and the engine are described in
 [docs/BLOCK_SDK.md](docs/BLOCK_SDK.md); the board and telemetry interfaces in
 [docs/PROTOCOL.md](docs/PROTOCOL.md); the Studio pages in [docs/STUDIO.md](docs/STUDIO.md).
-Write your own block: [docs/WRITE_A_BLOCK.md](docs/WRITE_A_BLOCK.md). The submission video shows the
+Write your own block: [docs/WRITE_A_BLOCK.md](docs/WRITE_A_BLOCK.md). The [submission video](https://youtu.be/Wiy595N5u6M) shows the
 project working on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
 
 ## Try it
