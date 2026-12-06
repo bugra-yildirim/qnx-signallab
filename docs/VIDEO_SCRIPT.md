@@ -1,8 +1,9 @@
 # Submission video (under 3 minutes)
 
-One video, 1920 × 1080, 1:59, public on YouTube, with a 1280 × 720 thumbnail (the cover). English
-narration, small subtitles at the bottom, no music. It first says what SignalLab is, then shows it
-working on the QNX 8.0 target; it does not walk through the codelab.
+One video, 1920 × 1080, 2:26, public on YouTube, with a 1280 × 720 thumbnail (the cover). English
+narration, small subtitles at the bottom, no music. It says what SignalLab is and how it is built,
+shows it working on the QNX 8.0 target, and ends with what it can be used for; it does not walk
+through the codelab.
 
 **Rules.** Say what the project is and why it matters, not what is on the screen. No zooms: every
 app shot is the whole window, and focus is a red frame that appears when the thing it marks
@@ -21,14 +22,16 @@ blocks (envelope 2–8 kHz, energy 225–245 Hz, limit = 2 × the 99.9 % quantil
 |---|---|---|
 | 0:00 – 0:03 | Cover: QNX SignalLab, the promise, the live QNX view (also the YouTube thumbnail) | (none) |
 | 0:03 – 0:17 | Studio's start page; "How it works: Design → Deploy → Monitor" framed | SignalLab is a workbench for engineers who keep machines running. It turns sensor data into early warnings, and protects the machine in real time on QNX 8.0. |
-| 0:17 – 0:29 | The whole NASA IMS test 2, bearing 1 (real data, computed with SignalLab's pipeline): the failure, then the early warning 68 hours before it | This real bearing from a NASA test rig ran for seven days, then failed. The warning signs were in its vibration almost three days earlier. |
-| 0:29 – 0:38 | Design on a PC, run on a controller: "two separate jobs", then "SignalLab: one platform for both" | Designing a monitor and running it on a controller are usually two separate jobs. SignalLab does both. |
-| 0:38 – 0:46 | Pipeline page (design), the last run (test on recorded data), Deploy and run on QNX | Design it on your PC, test it on recorded data, and deploy it to QNX 8.0 in one step. |
-| 0:46 – 1:02 | **On QNX:** the bearing replayed live; early warning, then critical (frames on the alarm and the board's pins) | On QNX, the bearing is replayed in real time. Early damage raises a warning; advanced damage triggers the protection: lights, buzzer, and a slower motor. |
-| 1:02 – 1:15 | **On QNX:** the runtime killed, the board's watchdog → safe state; the priority experiment's result (numbers hidden) | Kill the monitoring process, and the board's watchdog still makes every output safe. Run it at the wrong priority under load, and you see the difference. |
-| 1:15 – 1:26 | **On QNX:** the pump over UDP: AI advisory, bad data → safe state, silent sensor → safe state | On a water pump, an AI model advises, and rules decide: bad or missing data put the pump into a safe state. |
-| 1:26 – 1:48 | The two demos side by side, the block library, the Formula block, the projects on real data, the Create QNX target wizard, **the QNX page** (pidin threads, /dev/signallab, signallab-ctl, slog2info) | The bearing and the pump are only examples. SignalLab is modular: signal-processing, AI and rule blocks, plus your own formulas, blocks and models, for motors, pumps, fans, hydraulics or engines. It is open source, built to grow with the people who use it. |
-| 1:48 – 1:59 | End card: name, promise, open source, codelab, the repository address, data, trademark notice | SignalLab: design on your PC, run it on QNX, and prove it fails safe. |
+| 0:17 – 0:40 | A pipeline's block diagram, the ready-made examples, a block diagram of your own, the block catalogue; the architecture (Studio on the PC, the real-time runtime and the virtual I/O board on the QNX target, framed in turn); **the QNX page** (threads at SCHED_FIFO, /dev/signallab, signallab-ctl, slog2info) | You build a monitor from blocks: start from a ready-made pipeline, or draw your own block diagram and add your own blocks. Studio runs on your PC. On the QNX target, a real-time runtime runs the same pipeline and drives the machine through an industrial I/O board. |
+| 0:40 – 0:52 | The whole NASA IMS test 2, bearing 1 (real data, computed with SignalLab's pipeline): the failure, then the early warning 68 hours before it | This real bearing from a NASA test rig ran for seven days, then failed. The warning signs were in its vibration almost three days earlier. |
+| 0:52 – 1:01 | Design on a PC, run on a controller: "two separate jobs", then "SignalLab: one platform for both" | Designing a monitor and running it on a controller are usually two separate jobs. SignalLab does both. |
+| 1:01 – 1:09 | Pipeline page (design), the last run (test on recorded data), Deploy and run on QNX | Design it on your PC, test it on recorded data, and deploy it to QNX 8.0 in one step. |
+| 1:09 – 1:25 | **On QNX:** the bearing replayed live; early warning, then critical (frames on the alarm and the board's pins) | On QNX, the bearing is replayed in real time. Early damage raises a warning; advanced damage triggers the protection: lights, buzzer, and a slower motor. |
+| 1:25 – 1:38 | **On QNX:** the runtime killed, the board's watchdog → safe state; the priority experiment's result (numbers hidden) | Kill the monitoring process, and the board's watchdog still makes every output safe. Run it at the wrong priority under load, and you see the difference. |
+| 1:38 – 1:49 | **On QNX:** the pump over UDP: AI advisory, bad data → safe state, silent sensor → safe state | On a water pump, an AI model advises, and rules decide: bad or missing data put the pump into a safe state. |
+| 1:49 – 2:16 | The two demos side by side, then a board of use cases appearing as they are named (predictive maintenance, condition monitoring, AI anomaly detection, remaining useful life, your own safety rules, test-bench analysis), the machines, "+ your own blocks" | The bearing and the pump are only examples. Use SignalLab for predictive maintenance, condition monitoring, AI anomaly detection, remaining-useful-life estimates, or safety rules of your own, on motors, pumps, fans, hydraulics or engines. It is modular and open source, built to grow with the people who use it. |
+| 2:16 – 2:26 | End card: name, promise, open source, codelab, the repository address, data, trademark notice | SignalLab: design on your PC, run it on QNX, and prove it fails safe. |
 
-QNX parts for reviewers: 0:38–1:26 (deploy, live runs on the target, watchdog, priorities, the
-pump) and 1:45–1:48 (the QNX page: threads, the runtime's resource manager, the system log).
+QNX parts for reviewers: 0:25–0:40 (the architecture and the QNX page: threads, the runtime's
+resource manager, the system log) and 1:01–1:49 (deploy, live runs on the target, watchdog,
+priorities, the pump).
