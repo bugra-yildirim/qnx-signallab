@@ -101,6 +101,8 @@ copy /y third_party\doctest\LICENSE.txt "%OUT%\licenses\doctest-LICENSE.txt" >nu
 rem Qt is used under the LGPL-3.0: ship its text and the GPL-3.0 it builds on.
 copy /y third_party\qt\LGPL-3.0.txt "%OUT%\licenses\" >nul || exit /b 1
 copy /y third_party\qt\GPL-3.0.txt "%OUT%\licenses\" >nul || exit /b 1
+rem The QNX programs are distributed under BlackBerry's Exhibit B EULA: ship its text with them.
+copy /y installer\QNX_EULA.txt "%OUT%\licenses\" >nul || exit /b 1
 
 powershell -NoProfile -Command "Compress-Archive -Path '%OUT%' -DestinationPath 'dist\%NAME%.zip' -Force" || exit /b 1
 for %%z in ("dist\%NAME%.zip") do echo Package: %%~fz  (%%~zz bytes)

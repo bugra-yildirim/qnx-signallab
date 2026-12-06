@@ -22,5 +22,80 @@ BlackBerry or QNX.
 
 --- Exhibit B EULA (BlackBerry) ---
 
-[EXHIBIT-B-TEXT: paste the text of Exhibit B of your QNX Software Non-Commercial License
-Agreement here, unchanged, before publishing a release.]
+Exhibit B
+EULA
+This demonstration product ("Product") contains BlackBerry software ("BlackBerry Software") which is distributed by or on behalf of the Product
+Developer ("Developer") under license from BlackBerry Limited or its affiliates (collectively "BlackBerry") to the Developer. BlackBerry Software is
+only licensed and not sold and you may only access or use the BlackBerry in the form delivered to you by the Developer as part of the Product for
+demonstration and evaluation purposes only and in compliance with applicable laws and subject to the terms of your agreement with the Developer.
+Notwithstanding anything else: (1) you may not reproduce, distribute, transfer, de-compile, disassemble or otherwise unbundle or attempt to
+unbundle, reverse engineer, modify or create derivative works of, the BlackBerry Software, except to the extent that BlackBerry is expressly
+precluded by law from prohibiting these activities; (2) you may not remove, cover or alter any proprietary notices, labels or marks in or on the
+BlackBerry Software, and you will ensure that all copies bear any notice contained on the original; (3) you may not import or export the Product or
+the BlackBerry Software in contravention of applicable sanctions and/or export control laws; and (4) you may only access or use the BlackBerry
+Software for legal purposes.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BLACKBERRY AND ITS LICENSORS PROVIDE THE BLACKBERRY
+SOFTWARE ON AN "AS IS" BASIS, WITHOUT WARRANTIES, REPRESENTATIONS OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR
+IMPLIED INCLUDING BUT NOT LIMITED TO ANY WARRANTIES, REPRESENTATIONS OR CONDITIONS OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. ANY WARRANTIES OR OTHER PROVISIONS OFFERED BY THE
+DEVELOPER OR ITS DISTRIBUTOR(S) THAT DIFFER FROM THIS LICENSE ARE OFFERED BY THE DEVELOPER OR ITS DISTRIBUTOR(S)
+ALONE AND NOT BY BLACKBERRY, ITS AFFILIATES OR THEIR LICENSORS. YOU ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF
+THE BLACKBERRY SOFTWARE UNDER THIS LICENSE.
+THE DEVELOPER IS SOLELY RESPONSIBLE TO YOU FOR THE PRODUCT AND ALL LIABILITY ASSOCIATED WITH THE PRODUCT IN
+ACCORDANCE WITH THE TERMS OF YOUR AGREMEMENT WITH THE DEVELOPER.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, YOU AGREE THAT IN NO EVENT WILL BLACKBERRY, ITS AFFILIATES OR
+THEIR LICENSORS BE LIABLE TO YOU UNDER ANY LEGAL THEORY, WHETHER IN TORT (INCLUDING BUT NOT LIMITED TO
+NEGLIGENCE), CONTRACT OR OTHERWISE, FOR DAMAGES, INCLUDING BUT NOT LIMITED TO ANY DIRECT, INDIRECT, SPECIAL,
+INCIDENTAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF YOUR USE OR
+INABILITY TO USE THE PRODUCT (INCLUDING BUT NOT LIMITED TO DAMAGES FOR PERSONAL INJURY OR DEALTH, PROPERTY
+DAMAGE, LOSS OF GOODWILL, LOST PROFITS, REVENUE OR EARNINGS, LOST OR CORRUPTED DATA, BREACHES OF DATA
+SECURITY, DELAYS OR FAILURE TO TRANSMIT OR RECEIVE ANY DATA, BUSINESS INTERRUPTION, FAILURE TO REALIZE EXPECTED
+SAVINGS AND COST OF SUBSTITUTE SOFTWARE, WORK STOPPAGE, PRODUCT FAILURE OR MALFUNCTION, OR ANY AND ALL OTHER
+COMMERCIAL DAMAGES OR LOSSES), EVEN IF BLACKBERRY, ITS AFFILIATES OR THEIR LICENSORS HAVE BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+For more information on the BlackBerry Software, including but not limited to any open source software license terms (and available Source Code)
+please contact the Developer or contact BlackBerry at (email: licensing@qnx.com).
+Applicable Law and Jurisdiction. This EULA shall be governed by and construed in accordance with the laws as specified below (“Governing Law”),
+without regard to conflicts of law principles thereof that would result in the application of any law other than the Governing Law and the United Nations
+Convention on Contracts for the International Sale of Goods. Except as expressly provided herein, each party irrevocably consents and submits to
+the exclusive jurisdiction of the courts as specified below and waives any objection thereto on the grounds of venue, forum non-conveniens or any
+similar grounds and irrevocably consents to service of process by mail or in any other manner permitted by applicable law. Where your primary address
+is located in:
+(a) CANADA, CARIBBEAN, SOUTH AMERICA (or any other region or country not listed in subsections (b) – (d)): The Governing Law of this
+Agreement is the laws of the Province of Ontario, Canada and the courts of the city of Toronto, Ontario, Canada shall have exclusive jurisdiction. The
+parties waive any right to a trial by jury with respect to any lawsuit or judicial proceeding arising or relating to this Agreement. Notwithstanding anything
+to the contrary, the parties agree that your breach of certain terms of this Agreement may cause irreparable harm to BlackBerry and/or its affiliates for
+which damages shall be an inadequate remedy and BlackBerry may therefore seek injunctive or equitable relief in any court of competent jurisdiction
+without the requirement of posting a bond, in addition to all other remedies available to it.
+(b) UNITED STATES OF AMERICA: The Governing Law of this Agreement is the laws of the State of California. Any Dispute shall be
+submitted to and finally determined by binding arbitration in the county of San Francisco, California, U.S.A. The arbitration shall be administered by
+JAMS pursuant to its Comprehensive Arbitration Rules and Procedures. For Disputes of five million United States dollars ($5,000,000) or less, the
+arbitration shall be administered pursuant to JAMS' Streamlined Arbitration Rules and Procedures. Any judgment awarded by JAMS may be entered
+in any court of competent jurisdiction. Notwithstanding the foregoing, in the event of any Disputes regarding: (a) amounts owed by you to BlackBerry;
+or (b) your breach or threatened breach of BlackBerry’s intellectual property rights, or any breach or threatened breach of BlackBerry’s confidentiality,
+then without prejudice to the rights of the parties to submit the matter to arbitration, BlackBerry shall have the right to seek relief against you in any
+court of competent jurisdiction including without limitation for money damages or injunctive relief.
+- 15 -
+(c) EUROPE, MIDDLE EAST OR AFRICA: The Governing Law of this Agreement, including this arbitration clause, shall be the laws of England
+and Wales. Any Dispute shall be submitted to and finally determined by binding arbitration under the ICC Rules of Arbitration then in force (the “Rules”)
+which Rules are incorporated by reference into this clause. The number of arbitrators shall be three except where the value of the Dispute is less than
+five million Euros (€5,000,000), in which case the Dispute shall be resolved by a sole arbitrator to be nominated by agreement of the Parties within
+thirty (30) days of the submission of the request for arbitration. The claimant party(ies) shall nominate one arbitrator and the respondent party(ies)
+shall nominate one arbitrator with the two party appointed arbitrators nominating the third and presiding arbitrator within thirty (30) days of the
+appointment of the second arbitrator. The seat or legal place of arbitration shall be London, England and the language of the arbitration shall be
+English. The arbitral award will be final and binding on the parties. Notwithstanding this clause, or anything to the contrary in the Rules, either party
+may seek interim injunctive or other protective relief from any court of competent jurisdiction pending the appointment of an arbitral tribunal. The
+parties hereby expressly submit to the non-exclusive jurisdiction of the courts of England in this respect. The emergency arbitrator provisions in the
+Rules are expressly excluded.
+(d) ASIA: The Governing Law of this Agreement, including this arbitration clause, is the laws of the Republic of Singapore. Any Dispute shall
+be submitted to and finally settled by binding arbitration administered by the Singapore International Arbitration Centre ("SIAC") in accordance with the
+SIAC’s rules currently in force, which rules are deemed to be incorporated by reference to this clause. The seat and venue of any arbitration shall be
+Singapore and conducted in English. Unless the parties agree in writing to a sole arbitrator, any arbitration shall be conducted before a panel of three
+arbitrators (the “Tribunal”), one arbitrator to be appointed by each party and the third will be selected by the President of SIAC. Either party may apply
+to the Tribunal seeking injunctive relief until a final Award is rendered or the Dispute is otherwise resolved. Either party also may, without waiving any
+remedy under this Agreement, seek from any court of competent jurisdiction any interim or provisional relief that is necessary to protect the rights or
+property of that party, pending the establishment of the Tribunal (or pending the Tribunal’s determination of the merits of the Dispute). Any arbitration
+award rendered by the Tribunal (an “Award”) shall include a reasoned opinion. Any Award shall be final and binding upon the parties, and judgment
+may be entered on the Award in any court of competent jurisdiction.
+For the purposes of this section, Dispute shall mean: any disputes, claims, questions or disagreements arising out of or in respect of Product and/or
+this EULA, including as to its interpretation, validity, determination of the scope, termination or applicability of adjudicative process (each a “Dispute”).

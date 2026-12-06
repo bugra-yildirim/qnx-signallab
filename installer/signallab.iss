@@ -57,8 +57,6 @@ Type: filesandordirs; Name: "{app}\docs"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 ; Demo data of the Plant 07 tutorials (NASA IMS excerpt, SKAB valve1/1 with its licence)
 Source: "{#DataDir}\*"; DestDir: "{app}\examples\data"; Flags: recursesubdirs createallsubdirs ignoreversion
-; The QNX components' licence terms (BlackBerry's Exhibit B EULA)
-Source: "..\installer\QNX_EULA.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\SignalLab Studio"; Filename: "{app}\signallab-studio.exe"; WorkingDir: "{app}"
