@@ -120,8 +120,9 @@ submission period.
 ## Data and licences
 
 SignalLab is MIT-licensed. Data: NASA IMS bearing data (U.S. Government work) and SKAB (GPL-3.0),
-with notices in the repository. Built with QNX SDP 8.0 under its non-commercial licence; QNX timing
-results are not published. QNX is a trademark of BlackBerry Limited; this project is not affiliated
+with notices in the repository. Built with QNX SDP 8.0 under its non-commercial licence; the QNX
+programs in the release are distributed under BlackBerry's Exhibit B EULA; QNX timing results are
+not published. QNX is a trademark of BlackBerry Limited; this project is not affiliated
 with or endorsed by BlackBerry or QNX.
 
 ---

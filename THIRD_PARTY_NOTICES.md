@@ -64,5 +64,8 @@ C-MAPSS (U.S. Government Works), `hydraulic_*` on the UCI data (CC BY 4.0, attri
 
 The QNX® Software Development Platform 8.0, the QNX target image and QNX tools are **not**
 part of this repository or the package. Building the QNX programs and the target VM requires
-your own QNX SDP 8.0 (a free non-commercial license is available from QNX). QNX is a
-trademark of BlackBerry Limited.
+your own QNX SDP 8.0 (a free non-commercial license is available from QNX). The package's QNX
+programs (`qnx-x86_64`: signallab-runtime, -vboard, -ctl, -load) are built with the QNX SDP 8.0
+under its non-commercial license and distributed under BlackBerry's Exhibit B EULA
+(`installer/QNX_EULA.txt`; `licenses\QNX_EULA.txt` in the package, and the installer's licence
+page). QNX is a trademark of BlackBerry Limited.

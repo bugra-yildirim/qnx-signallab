@@ -105,7 +105,7 @@ codelab's chapters running on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_
 
 ### A. Windows only (no QNX needed)
 
-Download `SignalLab-<version>-setup.exe` from the releases and run it (it installs for your
+Download `SignalLab-<version>-setup.exe` from the [releases](https://github.com/bugra-yildirim/qnx-signallab/releases) and run it (it installs for your
 user, without administrator rights, and adds SignalLab Studio to the Start menu), or unzip
 `SignalLab-<version>-win64.zip` and run `signallab-studio.exe`. The installer brings the demo
 data of the Plant 07 tutorials (excerpts of NASA IMS and SKAB, `examples\data\README.txt`).
@@ -218,5 +218,8 @@ OPC UA / MQTT outputs, multi-channel and multi-device monitoring.
 ## License
 
 MIT, see [LICENSE](LICENSE). Third-party components and the Qt LGPL notice:
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). QNX is a trademark of BlackBerry Limited;
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The QNX programs in the release (`qnx-x86_64`)
+are built with the QNX SDP 8.0 under its non-commercial licence and distributed under
+BlackBerry's Exhibit B EULA ([installer/QNX_EULA.txt](installer/QNX_EULA.txt)): demonstration and
+evaluation only, no production use. QNX is a trademark of BlackBerry Limited;
 this project is not affiliated with or endorsed by BlackBerry or QNX.

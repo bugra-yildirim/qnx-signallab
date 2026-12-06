@@ -27,7 +27,7 @@ talk over the network. In this codelab you design their monitoring on a Windows 
 - [VirtualBox 7](https://www.virtualbox.org/)
 - A free myQNX account and the free non-commercial licence for QNX SDP 8.0
   ([QNX Everywhere](https://www.qnx.com/products/everywhere/))
-- `SignalLab-2.0.0-setup.exe` from this repository's releases
+- `SignalLab-2.0.0-setup.exe` from this repository's [releases](https://github.com/bugra-yildirim/qnx-signallab/releases)
 
 No hardware: the QNX target is a virtual machine, and its I/O board is a QNX resource manager
 that plays a Raspberry Pi-style board with LEDs, a buzzer and a PWM drive.
