@@ -56,7 +56,14 @@ The same version number; the GitHub release v2.0.0 contains these changes.
 
 **Documentation**
 - Codelab *From Desktop to Edge* (`docs/codelab`): a QNX 8.0 target with `mkqnximage`, the bearing
-  and pump demos live on QNX, the watchdog and priority, a rule of your own with the Formula block.
+  and pump demos live on QNX, the watchdog and priority, a rule of your own with the Formula block,
+  and a QNX program of your own built with `qcc` that talks to the running loop through
+  `devctl()` (`examples/qnx/plant_watch.c`), with its connection and the runtime's channels in
+  `pidin`; a troubleshooting page, a clean-up section and links to the QNX documentation.
+- The Studio tutorials as pages moved from `docs/codelabs` to `docs/tutorials`, so that
+  `docs/codelab` is the one codelab.
+- README: what SignalLab is in its first lines, a section for the judges (video, codelab, QNX
+  code, how to try it) and the submission video.
 - Devpost text, gallery and architecture image (`docs/devpost`), the video script; Studio's
   `--story` mode (maintainer tool) plays the codelab for its pictures and the video.
 - Installer: the licence page adds the terms of the QNX components (`installer/QNX_EULA.txt`).

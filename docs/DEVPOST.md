@@ -156,3 +156,50 @@ with or endorsed by BlackBerry or QNX.
   (QNX parts for reviewers: 0:39–0:56 and 1:17–2:06)
 - Codelab / tutorial (Best Codelab bonus): `https://github.com/bugra-yildirim/qnx-signallab/blob/main/docs/codelab/index.md`
 - Build and run instructions: README, section *Try it* (QNX 8.0, VirtualBox x86_64 target, QNX SDP 8.0 QCC)
+
+**Build and run instructions** (the form field "QNX version, target and toolchain used"):
+
+```text
+QNX version: QNX 8.0 (QNX Software Development Platform 8.0, GA 8.0.6; the free non-commercial licence works).
+
+Target: a QNX 8.0 x86_64 virtual machine in VirtualBox 7, built from the SDP with mkqnximage --type=vbox. SignalLab Studio builds it for you (Target > Create QNX target...), or scripts\qnx-vm.cmd build. VirtualBox rather than QEMU because mkqnximage's QEMU backend has no networking on Windows hosts. An aarch64le (Raspberry Pi 4/5) build also compiles.
+
+Toolchain: QNX SDP 8.0 qcc (GCC 12.2, libc++) through CMake and Ninja with cmake/toolchains/qnx.cmake (scripts\build-qnx.cmd). Windows side: MSVC (Visual Studio 2022 or later) and Qt 6.8.
+
+Run it without building:
+1. Install SignalLab-2.0.0-setup.exe from https://github.com/bugra-yildirim/qnx-signallab/releases (no administrator rights needed; it contains the QNX x86_64 programs and the demo data).
+2. Install VirtualBox 7 and QNX SDP 8.0 (to %USERPROFILE%\qnx800); turn the Windows hypervisor off (bcdedit /set hypervisorlaunchtype off, then Restart).
+3. In Studio: Target > Create QNX target... (checks the PC, runs mkqnximage, boots the VM, installs the programs).
+4. Open plant07_m01_bearing, Live > Run on: QNX 8.0 target > Deploy and run.
+
+Build from source (Windows):
+scripts\build-windows.cmd windows-release   (Studio, runtime, tests)
+scripts\build-qnx.cmd                       (QNX 8.0 x86_64 programs with qcc)
+scripts\qnx-test.cmd                        (unit and parity tests on the QNX target)
+
+Step by step: README, section "Try it", and the codelab https://github.com/bugra-yildirim/qnx-signallab/blob/main/docs/codelab/index.md
+```
+
+**How the project meets the main technology requirement** (the form field):
+
+```text
+SignalLab is both a host tool for QNX 8.0 development and software that runs on QNX 8.0.
+
+QNX products used:
+- QNX SDP 8.0 (QNX Everywhere, non-commercial licence): qcc builds the runtime, the virtual I/O board and the command-line tool for x86_64 and aarch64le (cmake/toolchains/qnx.cmake, scripts/build-qnx.cmd).
+- mkqnximage from the SDP builds the QNX 8.0 target image; Studio's "Create QNX target" runs it (apps/studio/targetwizard.cpp).
+- QNX 8.0 on the target (VirtualBox x86_64): every live run in the video and the codelab runs there.
+
+QNX technologies and where to find them:
+- Resource managers (iofunc/dispatch): the virtual I/O board serves /dev/gpio/0..27 and /dev/vboard/* (apps/vboard/main.cpp, src/plant/virtual_board.cpp); the running loop serves /dev/signallab with devctl() commands (apps/runtime/device.cpp, include/signallab/qnx_device.h, apps/ctl/main.cpp).
+- Message passing: board access is file I/O, i.e. messages to the board's resource manager; a sensor read is held with _RESMGR_NOREPLY and answered with MsgReply from a 1 ms timer pulse; io_unblock releases readers whose timeout expired (src/plant/virtual_board.cpp, src/io/vboard_backend.cpp).
+- Kernel timeouts: the sensor read carries TimerTimeout, so a silent sensor ends in a safe state (src/io/vboard_backend.cpp).
+- Real-time scheduling: the loop runs at SCHED_FIFO priority, paced by timer_create + SIGEV_PULSE + MsgReceivePulse or by the blocking sensor read; telemetry goes to a lower-priority thread through a lock-free queue (apps/runtime/live.cpp).
+- Fault isolation: the board is a separate process with its own watchdog; killing the runtime puts every output into its safe state.
+- Least privilege: procmgr_ability() keeps only the priority ability, the runtime drops to qnxuser (apps/runtime/device.cpp).
+- slog2 system log and named threads for pidin (src/core/log.cpp).
+
+In the demo video (https://youtu.be/Wiy595N5u6M): 0:39-0:56 the QNX runtime and I/O board in the architecture, then the QNX page (threads, the runtime's resource manager, the system log); 1:17-2:06 deploy to QNX, live runs on the target, the watchdog, priorities and the pump.
+
+In the codelab: part 0 (mkqnximage, pidin), part 1 (SCHED_FIFO, slog2info, watchdog), part 2 (devctl on /dev/signallab), part 4 (a QNX program built with qcc that talks to the running loop by message passing; connections and channels in pidin).
+```

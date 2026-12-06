@@ -1,22 +1,38 @@
 # QNX SignalLab
 
-**Design predictive-maintenance algorithms on Windows. Run them in real time on QNX 8.0.**
+**Design machine-monitoring algorithms on your PC. Run them in real time on QNX 8.0. Prove that
+they fail safe.**
 
-SignalLab is a small, MATLAB-like workbench for condition monitoring. You build a signal
-pipeline from blocks (filters, spectra, envelope analysis, order tracking, anomaly detectors,
-remaining-useful-life prognosis, GPIO and PWM outputs), try it on recordings and on a simulated
-machine, then deploy it with one click to a QNX 8.0 target. There it runs as a `SCHED_FIFO`
-real-time loop that reads a sensor, drives Raspberry Pi pins and streams telemetry back to the
-Windows Studio. Studio can also run the same pipeline on Windows and on QNX side by side and
-compare the outputs.
+SignalLab is a small, MATLAB-like workbench for engineers who keep machines running. You build a
+monitoring pipeline from blocks (filters, spectra, envelope analysis, learned limits, AI models,
+rules of your own, GPIO and PWM outputs), test it on recordings, and deploy the same C++ code in
+one click to a QNX 8.0 target. There it runs as a `SCHED_FIFO` loop that drives the machine
+through an industrial I/O board, itself a QNX resource manager, and puts every output into its
+safe state when the data turn bad, the sensor goes silent or the monitoring process dies.
+
+Two live demos run on real data: a motor bearing from NASA's IMS run-to-failure test (early
+warning 68 hours before the failure, no machine learning) and a water pump from SKAB streamed
+over UDP (an AI model advises, rules decide).
 
 ![SignalLab Studio, live on QNX 8.0: the M-01 bearing from the NASA IMS test reaches its critical limit; the alarm, the buzzer and both LEDs on the virtual I/O board are on](docs/images/studio_plant07_qnx.png)
 
-**Video (2:42):** [https://youtu.be/Wiy595N5u6M](https://youtu.be/Wiy595N5u6M): what SignalLab is, and SignalLab running live on QNX 8.0.
+## For the judges
 
-**Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target, deploy a real-time
-monitoring loop on real data, prove that it fails safe, and write a QNX program of your own that
-watches it, step by step.
+<a href="https://youtu.be/Wiy595N5u6M"><img src="docs/devpost/cover.png" width="420" align="right" alt="Watch the video (2:42)"></a>
+
+- **Video (2:42):** [youtu.be/Wiy595N5u6M](https://youtu.be/Wiy595N5u6M). The QNX parts:
+  0:39–0:56 (the runtime, the I/O board and the QNX page) and 1:17–2:06 (deploy, live runs on
+  the target, watchdog, priorities, the pump).
+- **Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target with
+  `mkqnximage`, deploy a real-time monitoring loop on real data, prove that it fails safe, and
+  write a QNX program of your own with `qcc` that talks to it by message passing.
+- **QNX code:** [Why QNX](#why-qnx): resource managers, message passing, `TimerTimeout`,
+  `SCHED_FIFO`, a board watchdog and least privilege, file by file.
+- **Try it:** install from the [release](https://github.com/bugra-yildirim/qnx-signallab/releases),
+  **Target → Create QNX target…**, open `plant07_m01_bearing`, **Live → Deploy and run**
+  ([details](#try-it)).
+
+<br clear="right">
 
 > **Simulation, not hardware.** The target is QNX 8.0 x86_64 in VirtualBox. A QNX resource
 > manager (`signallab-vboard`) plays the part of a Raspberry Pi with an accelerometer on I²C and
@@ -33,7 +49,7 @@ watches it, step by step.
 | **AI blocks in Python** | Write a block in Python with any library (scikit-learn, SciPy, NumPy); Studio trains it on frames from the simulated board and turns the result into a model that a C++ engine runs in the real-time loop on QNX. No Python on the device. Ready-made: Isolation Forest, PCA monitor, k-NN distance, fault classifier. Every model is checked: Python = C++ on the training frames, and Windows = QNX. |
 | **ONNX models** | A model trained anywhere (PyTorch, Keras, scikit-learn, MATLAB) runs as a block: SignalLab's own C++ interpreter, the same on Windows and QNX, no ONNX Runtime on the target. Dense, convolutional and recurrent networks (Conv, LSTM, GRU, …) and classic ML (trees, SVM, linear). Every model is checked against ONNX Runtime and timed against the loop ([docs/ONNX.md](docs/ONNX.md)). |
 | **Learner** | Labelled data from simulator scenarios or recording ranges; several AI blocks trained and compared (accuracy, F1, AUC, time per frame, size, Python = C++), confusion matrix, feature ranking; a **model search** over the blocks' settings within time and size limits; the best one goes into the pipeline in one click. |
-| **Real data** | Four projects on public data, each scored with its published protocol, reproduced in C++ inside Studio and compared between Windows and QNX ([docs/PROJECTS.md](docs/PROJECTS.md)): NASA IMS bearing (alarm 67 h before the failure), NASA C-MAPSS turbofan (LSTM, RUL RMSE 14.7 cycles), UCI hydraulic rig (cooler, valve, pump 100 %, accumulator 80.8 % on held-out blocks of cycles), SKAB pump rig (33 of 34 anomalies, with honest caveats; a 1-D conv autoencoder from PyTorch reaches F1 0.77 on 60 s windows). |
+| **Real data** | Four projects on public data, each scored with its published protocol, reproduced in C++ inside Studio and compared between Windows and QNX ([docs/PROJECTS.md](docs/PROJECTS.md)): NASA IMS bearing (`ims_bearing`, Mahalanobis on envelope and time features: alarm 67 h before the failure; the live demo M-01, envelope and BPFO energy: early warning 68 h and critical 58 h before it), NASA C-MAPSS turbofan (LSTM, RUL RMSE 14.7 cycles), UCI hydraulic rig (cooler, valve, pump 100 %, accumulator 80.8 % on held-out blocks of cycles), SKAB pump rig (33 of 34 anomalies, with honest caveats; a 1-D conv autoencoder from PyTorch reaches F1 0.77 on 60 s windows). |
 | **Live demos on real data** | Two assets of a fictional plant ("Plant 07"), each with a completed and a starter pipeline and a tutorial: **M-01**, a motor bearing from the NASA IMS run-to-failure test replayed live at its recorded 20 kHz, with an early-warning and a critical limit learned from healthy data, LEDs, buzzer and a slowed-down drive, no machine learning; **P-01**, a water pump from SKAB streamed row by row over UDP with sequence numbers, a 1-D conv autoencoder (ONNX) as a maintenance advisory, and a safe state that only the runtime's rules bring (bad data, a silent sensor). The demo data comes with the installer ([PROJECTS.md](docs/PROJECTS.md#plant-07-the-live-demos)). |
 | **Predictive maintenance** | Envelope spectrum (bearing defects), order amplitudes following the measured speed (imbalance, with speed² normalisation), computed order tracking with order maps, synchronous averaging and gear metrics (FM0, FM4, NA4), the shaft speed from the vibration alone when there is no tachometer, ISO 20816 velocity RMS with zones, extended time and spectral-shape features, Mahalanobis anomaly score learned from healthy data (optionally robust: Minimum Covariance Determinant), remaining useful life from an exponential degradation trend with a confidence band, or Bayesian with a prior learned from a fleet of run-to-failure recordings. Health-indicator ranking of features (monotonicity, trendability, prognosability). **Batch run** over a folder of recordings and a **run report** (HTML or PDF). |
 | **Filter design** | Butterworth (IIR) and window-method FIR: magnitude/phase response, -3 dB points, pass-band delay, before/after on a recording, one click into the pipeline. |
@@ -158,7 +174,7 @@ virtual board, learns a healthy baseline on the target and starts the real-time 
 
 ### C. Build from source
 
-Requirements: Visual Studio 2022 or later with the C++ workload (developed with 2026; CMake and Ninja come with it),
+Requirements: Visual Studio 2022 or later with the C++ workload (developed with Visual Studio 2026; CMake and Ninja come with it),
 Qt 6.8 for MSVC 2022 x64 (`C:\Qt\6.8.3\msvc2022_64`, or set `SIGNALLAB_QT_DIR`), and for the
 QNX programs the QNX SDP 8.0 as above.
 
@@ -213,7 +229,7 @@ Example pipelines (`examples/*.slpipe.json`; each file carries a longer descript
 | `hydraulic` | UCI hydraulic rig: one gradient-boosting classifier per component (ONNX) |
 | `skab_pump` | SKAB water pump: Hotelling's T² with a learned limit |
 | `skab_convae` | SKAB water pump in time: a 1-D convolutional autoencoder (ONNX) on 60 s windows |
-| `plant07_m01_bearing` | Live demo M-01: the NASA IMS bearing replayed live, early-warning and critical limits, LEDs, buzzer, drive ([PROJECTS.md](docs/PROJECTS.md#plant-07-the-live-demos)) |
+| `plant07_m01_bearing` | Live demo M-01: the NASA IMS bearing replayed live, early-warning and critical limits (over the whole test: 68 h and 58 h before the failure), LEDs, buzzer, drive ([PROJECTS.md](docs/PROJECTS.md#plant-07-the-live-demos)) |
 | `plant07_m01_start` | Its starter: only the signal path, for the tutorial |
 | `plant07_p01_pump` | Live demo P-01: the SKAB pump over UDP, Conv-AE advisory, safe state on bad data or a silent sensor |
 | `plant07_p01_start` | Its starter: only the signal path, for the tutorial |
