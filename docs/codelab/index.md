@@ -3,7 +3,7 @@
 *A codelab in five parts. About 2.5 hours, most of it waiting for downloads in part 0.*
 
 **Level:** intermediate. You should be at home in a terminal and able to read a little C; you do
-not need to know QNX. **Video (2:42):** [SignalLab on QNX 8.0](https://youtu.be/Wiy595N5u6M)
+not need to know QNX. **Video (2:42):** [SignalLab on QNX 8.0](https://youtu.be/dMKd7sEI8KY)
 shows what you will build, running on the target.
 
 You are the reliability and embedded-systems engineer of a small plant ("Plant 07"). Two machines

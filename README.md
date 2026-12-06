@@ -18,9 +18,9 @@ over UDP (an AI model advises, rules decide).
 
 ## For the judges
 
-<a href="https://youtu.be/Wiy595N5u6M"><img src="docs/devpost/cover.png" width="420" align="right" alt="Watch the video (2:42)"></a>
+<a href="https://youtu.be/dMKd7sEI8KY"><img src="docs/devpost/cover.png" width="420" align="right" alt="Watch the video (2:42)"></a>
 
-- **Video (2:42):** [youtu.be/Wiy595N5u6M](https://youtu.be/Wiy595N5u6M). The QNX parts:
+- **Video (2:42):** [youtu.be/dMKd7sEI8KY](https://youtu.be/dMKd7sEI8KY). The QNX parts:
   0:39–0:56 (the runtime, the I/O board and the QNX page) and 1:17–2:06 (deploy, live runs on
   the target, watchdog, priorities, the pump).
 - **Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target with
@@ -116,7 +116,7 @@ One Qt-free C++17 core (`src/`, `include/`) is compiled with MSVC for Studio and
 (GCC 12, libc++) for QNX. Blocks, the pipeline format and the engine are described in
 [docs/BLOCK_SDK.md](docs/BLOCK_SDK.md); the board and telemetry interfaces in
 [docs/PROTOCOL.md](docs/PROTOCOL.md); the Studio pages in [docs/STUDIO.md](docs/STUDIO.md).
-Write your own block: [docs/WRITE_A_BLOCK.md](docs/WRITE_A_BLOCK.md). The [submission video](https://youtu.be/Wiy595N5u6M) shows the
+Write your own block: [docs/WRITE_A_BLOCK.md](docs/WRITE_A_BLOCK.md). The [submission video](https://youtu.be/dMKd7sEI8KY) shows the
 project working on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
 
 ## Try it

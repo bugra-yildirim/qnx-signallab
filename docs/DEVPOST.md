@@ -155,7 +155,7 @@ with or endorsed by BlackBerry or QNX.
 **Links for the form**
 
 - Repository: `https://github.com/bugra-yildirim/qnx-signallab`
-- Video (YouTube, public): `https://youtu.be/Wiy595N5u6M`
+- Video (YouTube, public): `https://youtu.be/dMKd7sEI8KY`
   (QNX parts for reviewers: 0:39–0:56 and 1:17–2:06)
 - Codelab / tutorial (Best Codelab bonus): `https://github.com/bugra-yildirim/qnx-signallab/blob/main/docs/codelab/index.md`
 - Build and run instructions: README, section *Try it* (QNX 8.0, VirtualBox x86_64 target, QNX SDP 8.0 QCC)
@@ -202,7 +202,7 @@ QNX technologies and where to find them:
 - Least privilege: procmgr_ability() keeps only the priority ability, the runtime drops to qnxuser (apps/runtime/device.cpp).
 - slog2 system log and named threads for pidin (src/core/log.cpp).
 
-In the demo video (https://youtu.be/Wiy595N5u6M): 0:39-0:56 the QNX runtime and I/O board in the architecture, then the QNX page (threads, the runtime's resource manager, the system log); 1:17-2:06 deploy to QNX, live runs on the target, the watchdog, priorities and the pump.
+In the demo video (https://youtu.be/dMKd7sEI8KY): 0:39-0:56 the QNX runtime and I/O board in the architecture, then the QNX page (threads, the runtime's resource manager, the system log); 1:17-2:06 deploy to QNX, live runs on the target, the watchdog, priorities and the pump.
 
 In the codelab: part 0 (mkqnximage, pidin), part 1 (SCHED_FIFO, slog2info, watchdog), part 2 (devctl on /dev/signallab), part 4 (a QNX program built with qcc that talks to the running loop by message passing; connections and channels in pidin).
 ```
