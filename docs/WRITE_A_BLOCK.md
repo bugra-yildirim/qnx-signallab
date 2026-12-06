@@ -1,4 +1,4 @@
-# Codelab: write your own predictive-maintenance block
+# Write your own predictive-maintenance block
 
 **You will build** `detect.ewma`, an EWMA drift detector, as a SignalLab block: about 100 lines
 of C++ that appear in Studio's catalogue with a generated settings panel, learn a healthy

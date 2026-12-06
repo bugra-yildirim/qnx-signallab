@@ -88,7 +88,7 @@ copy /y README.md "%OUT%\" >nul || exit /b 1
 copy /y CHANGELOG.md "%OUT%\" >nul || exit /b 1
 copy /y LICENSE "%OUT%\LICENSE.txt" >nul || exit /b 1
 copy /y THIRD_PARTY_NOTICES.md "%OUT%\" >nul || exit /b 1
-for %%f in (STUDIO PROTOCOL BLOCK_SDK DSP_CONTRACT CODELAB PYTHON_BLOCKS REAL_DATA ONNX PROJECTS) do copy /y docs\%%f.md "%OUT%\docs\" >nul
+for %%f in (STUDIO PROTOCOL BLOCK_SDK DSP_CONTRACT WRITE_A_BLOCK PYTHON_BLOCKS REAL_DATA ONNX PROJECTS) do copy /y docs\%%f.md "%OUT%\docs\" >nul
 copy /y docs\images\*.png "%OUT%\docs\images\" >nul
 copy /y docs\images\*.svg "%OUT%\docs\images\" >nul 2>nul
 copy /y third_party\pocketfft\LICENSE.md "%OUT%\licenses\pocketfft-LICENSE.md" >nul

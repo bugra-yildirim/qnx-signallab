@@ -1,6 +1,6 @@
 # From Desktop to Edge: a real-time monitoring loop on QNX 8.0
 
-*A codelab in four parts. About 2 hours, most of it waiting for downloads in part 0.*
+*A codelab in five parts. About 2.5 hours, most of it waiting for downloads in part 0.*
 
 You are the reliability and embedded-systems engineer of a small plant ("Plant 07"). Two machines
 need watching: a motor bearing that sometimes fails without warning, and a water pump whose sensors
@@ -19,6 +19,7 @@ talk over the network. In this codelab you design their monitoring on a Windows 
 | [1. Before the Breakdown](01-before-the-breakdown.md) | A bearing monitor on real NASA run-to-failure data: early warning, critical alarm, LEDs, buzzer, drive | `SCHED_FIFO` priorities, threads in `pidin`, the system log (`slog2info`), a hardware-style watchdog |
 | [2. The Silent Sensor](02-the-silent-sensor.md) | A pump monitor fed over UDP, with an AI model as a maintenance advisory and a safe state for bad or missing data | network rows with sequence numbers and a bounded wait, the runtime as a resource manager (`/dev/signallab`, `devctl()`) |
 | [3. Your own rule](03-your-own-rule.md) | A rule of your own with the **Formula** block, its own LED, tuned while it runs | live tuning through `devctl()` with `signallab-ctl` |
+| [4. Your own QNX program](04-your-own-qnx-program.md) | A small C program, built with `qcc` on Windows, that watches the running monitor from the target | `qcc`, message passing with `open()` and `devctl()` on a resource manager, priorities and process isolation |
 
 ## What you need
 
@@ -28,6 +29,7 @@ talk over the network. In this codelab you design their monitoring on a Windows 
 - A free myQNX account and the free non-commercial licence for QNX SDP 8.0
   ([QNX Everywhere](https://www.qnx.com/products/everywhere/))
 - `SignalLab-2.0.0-setup.exe` from this repository's [releases](https://github.com/bugra-yildirim/qnx-signallab/releases)
+- For part 4: this repository's source (Code → Download ZIP, or `git clone`)
 
 No hardware: the QNX target is a virtual machine, and its I/O board is a QNX resource manager
 that plays a Raspberry Pi-style board with LEDs, a buzzer and a PWM drive.

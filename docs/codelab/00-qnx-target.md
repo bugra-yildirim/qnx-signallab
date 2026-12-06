@@ -92,10 +92,24 @@ yet, copies SignalLab's QNX programs to `/data/signallab/bin` and makes it the t
 
 ## 0.6 Look inside the target
 
-The target is an ordinary QNX 8.0 system. Open a terminal (PowerShell or Git Bash) on Windows:
+The target is an ordinary QNX 8.0 system. First give it a name for SSH: open
+`%USERPROFILE%\.ssh\config` in a text editor (in PowerShell: `notepad $env:USERPROFILE\.ssh\config`;
+create it if it does not exist) and add:
+
+```
+Host signallab-qnx
+    HostName 192.168.56.10
+    User root
+    MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-256
+```
+
+> The `MACs` line matters with Windows' own `ssh`: with the default choice it fails against QNX's
+> SSH server with *Corrupted MAC on input*. Studio pins the same MACs on every call.
+
+Then open a terminal (PowerShell, Command Prompt or Git Bash):
 
 ```sh
-ssh root@192.168.56.10
+ssh signallab-qnx
 uname -a                          # QNX signallab-qnx 8.0.0 ... x86_64
 pidin info                        # CPUs, memory, boot time
 pidin | head -20                    # threads: pid, tid, name, priority and policy, state
@@ -112,7 +126,8 @@ ls /data/signallab/bin            # signallab-runtime, signallab-vboard, signall
 
 - QNX SDP 8.0 builds a QNX 8.0 target image with `mkqnximage`; Studio's wizard does it for you
   and checks the PC first.
-- The target is reachable over SSH, and `uname` and `pidin` show what runs on it.
+- The target is reachable over SSH (`ssh signallab-qnx`), and `uname` and `pidin` show what runs
+  on it.
 - SignalLab's real-time programs live on the target in `/data/signallab/bin`.
 
 Next: [1. Before the Breakdown](01-before-the-breakdown.md)

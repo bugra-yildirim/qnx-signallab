@@ -82,5 +82,5 @@ The threshold is a *tunable* parameter: it can change on the running loop, witho
 - A rule, a latch and an output make a protection of your own on the virtual I/O board.
 - Tunable parameters change on the running loop through `devctl()`.
 
-**Congratulations:** you designed two monitors on Windows, ran them in real time on QNX 8.0 and
-showed that they fail safe. Back to the [overview](index.md).
+Next: [4. Your own QNX program](04-your-own-qnx-program.md): build a QNX program with `qcc`
+that watches the running monitor.

@@ -10,10 +10,11 @@ real-time loop that reads a sensor, drives Raspberry Pi pins and streams telemet
 Windows Studio. Studio can also run the same pipeline on Windows and on QNX side by side and
 compare the outputs.
 
-![SignalLab Studio, live on QNX: bearing wear detected, remaining useful life counting down, alarm and maintenance LEDs on the virtual Raspberry Pi](docs/images/studio_live_qnx.png)
+![SignalLab Studio, live on QNX 8.0: the M-01 bearing from the NASA IMS test reaches its critical limit; the alarm, the buzzer and both LEDs on the virtual I/O board are on](docs/images/studio_plant07_qnx.png)
 
 **Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target, deploy a real-time
-monitoring loop on real data and prove that it fails safe, step by step.
+monitoring loop on real data, prove that it fails safe, and write a QNX program of your own that
+watches it, step by step.
 
 > **Simulation, not hardware.** The target is QNX 8.0 x86_64 in VirtualBox. A QNX resource
 > manager (`signallab-vboard`) plays the part of a Raspberry Pi with an accelerometer on I²C and
@@ -38,10 +39,16 @@ monitoring loop on real data and prove that it fails safe, step by step.
 | **Live on QNX** | Deploy, learn a healthy baseline on the target, watch vibration, spectrum, anomaly score, speed and RUL; inject faults (imbalance, bearing defect, wear, sensor stall); measure the alarm reaction time on the board's clock. **Tune thresholds while running**, without a redeploy (also `signallab-ctl set` and `devctl`). Feed a pipeline from a **UDP stream** (a data logger, or `signallab-runtime stream` replaying a recording) or play a recording back in real time. |
 | **QNX target in one click** | **Target → Create QNX target…** checks the PC (VirtualBox and its host-only network, the Windows hypervisor, the QNX SDP with `mkqnximage`, OpenSSH and the SSH key), builds a QNX 8.0 x86_64 VM with the SDP, boots it and installs the programs. **Start VM** says when the Windows hypervisor is on and offers to discard a saved state VirtualBox refuses. |
 | **Windows ↔ QNX comparison** | The same pipeline and fault scenario on both platforms, every output compared step by step: *what you designed is what runs*. |
-| **Tutorials** | Eight step-by-step tutorials inside Studio: the part of the window to use is highlighted, each step completes when you did it, **Do it for me** does it for you. The automated UI test runs every tutorial, so they stay correct. The same text as [codelabs](docs/codelabs/index.md). |
+| **Tutorials** | Eight step-by-step tutorials inside Studio: the part of the window to use is highlighted, each step completes when you did it, **Do it for me** does it for you. The automated UI test runs every tutorial, so they stay correct. The same text as [pages](docs/codelabs/index.md). |
 | **QNX view** | The target's SignalLab threads with scheduling policy and priority (`pidin`), the runtime as a QNX service (`/dev/signallab`, its user and abilities), the QNX system log (`slog2`), a one-click priority-under-load experiment, and a **timing trace** from QNX's system profiler: one step of the loop on the CPUs, its wake-up latency and preemptions. |
 
 ## Why QNX
+
+A machine protection has to act on time and keep acting when part of the system fails: a fixed
+`SCHED_FIFO` priority above best-effort work, drivers isolated in their own processes (the board's
+watchdog outlives a killed runtime), and kernel timeouts on blocking reads. QNX also offers
+safety-certified variants of its OS (IEC 61508, ISO 26262), so a monitor proven here has a path to
+production.
 
 These are the parts that use QNX itself, not just a POSIX build:
 
@@ -91,7 +98,7 @@ One Qt-free C++17 core (`src/`, `include/`) is compiled with MSVC for Studio and
 (GCC 12, libc++) for QNX. Blocks, the pipeline format and the engine are described in
 [docs/BLOCK_SDK.md](docs/BLOCK_SDK.md); the board and telemetry interfaces in
 [docs/PROTOCOL.md](docs/PROTOCOL.md); the Studio pages in [docs/STUDIO.md](docs/STUDIO.md).
-Write your own block: [docs/CODELAB.md](docs/CODELAB.md). The submission video shows the
+Write your own block: [docs/WRITE_A_BLOCK.md](docs/WRITE_A_BLOCK.md). The submission video shows the
 project working on the QNX target ([docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)).
 
 ## Try it
@@ -111,7 +118,7 @@ user, without administrator rights, and adds SignalLab Studio to the Start menu)
 data of the Plant 07 tutorials (excerpts of NASA IMS and SKAB, `examples\data\README.txt`).
 The quickest way in is a tutorial: **Help → Tutorials** (F1) or *Learn* on the Start page. Each
 step highlights where to click, and **Do it for me** does it
-([codelabs](docs/codelabs/index.md) to read them without Studio). Or by hand:
+([the same tutorials as pages](docs/codelabs/index.md), to read them without Studio). Or by hand:
 Choose **Live → Run on: Windows simulator → Deploy and run**, then apply **Wear rate** and
 **Wear growth** under *Fault scenarios*: the anomaly alarm rises, the remaining useful life
 counts down and the maintenance LED lights. Every page except the QNX parts works this way.

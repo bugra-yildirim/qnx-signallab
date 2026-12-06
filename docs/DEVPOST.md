@@ -57,6 +57,23 @@ wait hands control back to the loop (on the virtual board's sensor, a QNX kernel
 the QNX SDP, SSH), builds a QNX 8.0 x86_64 image with the SDP's `mkqnximage`, boots it and installs
 the programs. **Compare** runs a pipeline on Windows and QNX and shows they agree, output by output.
 
+## Why QNX for this
+
+A machine protection has to act on time, and keep acting when part of the system fails. That is
+what QNX is built for, and what SignalLab uses:
+
+- **Determinism.** The monitoring loop runs at a fixed `SCHED_FIFO` priority above best-effort
+  work, paced by a kernel timer pulse. The priority experiment shows in a minute what happens when
+  it is not.
+- **Fault isolation.** On the microkernel, drivers and applications are separate processes. The
+  I/O board is its own resource manager: when the monitoring process is killed, the board's
+  watchdog still puts the outputs into their safe state.
+- **Bounded waits.** A read from the board's sensor carries a kernel timeout, so a silent sensor
+  cannot stall the loop.
+- **A path to production.** Plants, rail and vehicles already run QNX, and QNX offers
+  safety-certified variants of its OS for industrial and automotive safety standards (IEC 61508,
+  ISO 26262), so a monitor designed and proven this way has somewhere to go.
+
 ## How we built it
 
 - One Qt-free **C++17 core** (DSP, block SDK, pipeline engine, ONNX interpreter, a physical fan
@@ -101,7 +118,8 @@ the programs. **Compare** runs a pipeline on Windows and QNX and shows they agre
   runtime.
 - Real data, scored honestly: two live demos and four projects on public data sets.
 - A codelab that teaches QNX 8.0 along the way: `mkqnximage`, `pidin`, `slog2info`,
-  `SCHED_FIFO`, resource managers and `devctl()`.
+  `SCHED_FIFO`, resource managers and `devctl()`, and in its last part the reader builds a QNX
+  program of their own with `qcc` that talks to the running monitor.
 
 ## What we learned
 
@@ -117,7 +135,9 @@ plug-ins, generating C++ from a pipeline, OPC UA / MQTT outputs, multi-channel m
 ## Project timeline
 
 SignalLab was created for this hackathon: its first commit is from 20 November 2026, inside the
-submission period.
+submission period. The public repository starts from one squashed commit of 5 December 2026; the
+full development history (about 60 commits from 20 November on) is kept in a private repository
+and can be shown to the judges on request.
 
 ## Data and licences
 
