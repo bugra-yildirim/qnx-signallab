@@ -4,7 +4,9 @@
 
 **Level:** intermediate. You should be at home in a terminal and able to read a little C; you do
 not need to know QNX. **Video (2:42):** [SignalLab on QNX 8.0](https://youtu.be/dMKd7sEI8KY)
-shows what you will build, running on the target.
+shows what you will build, running on the target. **Walkthrough (5:53):**
+[From Desktop to Edge, part by part](https://youtu.be/qPSZNbdOwTA) follows this codelab on
+camera.
 
 You are the reliability and embedded-systems engineer of a small plant ("Plant 07"). Two machines
 need watching: a motor bearing that sometimes fails without warning, and a water pump whose sensors

@@ -26,6 +26,8 @@ over UDP (an AI model advises, rules decide).
 - **Codelab:** [From Desktop to Edge](docs/codelab/index.md): build a QNX 8.0 target with
   `mkqnximage`, deploy a real-time monitoring loop on real data, prove that it fails safe, and
   write a QNX program of your own with `qcc` that talks to it by message passing.
+  Walkthrough video (5:53): [youtu.be/qPSZNbdOwTA](https://youtu.be/qPSZNbdOwTA), the codelab
+  part by part on the target.
 - **QNX code:** [Why QNX](#why-qnx): resource managers, message passing, `TimerTimeout`,
   `SCHED_FIFO`, a board watchdog and least privilege, file by file.
 - **Try it:** install from the [release](https://github.com/bugra-yildirim/qnx-signallab/releases),
