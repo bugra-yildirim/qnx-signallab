@@ -135,6 +135,11 @@ the priority experiment shows in one minute what a protection loop below a CPU l
 A real Raspberry Pi 4/5 I/O backend (the aarch64le build exists), block packages and C++ block
 plug-ins, generating C++ from a pipeline, OPC UA / MQTT outputs, multi-channel monitoring.
 
+## More videos
+
+- [From Desktop to Edge, part by part](https://youtu.be/qPSZNbdOwTA) (5:53): the codelab on
+  camera, from building the QNX 8.0 target to a QNX program of your own.
+
 ## Project timeline
 
 SignalLab was created for this hackathon: its first commit is from 20 November 2026, inside the
@@ -158,6 +163,7 @@ with or endorsed by BlackBerry or QNX.
 - Video (YouTube, public): `https://youtu.be/dMKd7sEI8KY`
   (QNX parts for reviewers: 0:39–0:56 and 1:17–2:06)
 - Codelab / tutorial (Best Codelab bonus): `https://github.com/bugra-yildirim/qnx-signallab/blob/main/docs/codelab/index.md`
+  (walkthrough video: `https://youtu.be/qPSZNbdOwTA`)
 - Build and run instructions: README, section *Try it* (QNX 8.0, VirtualBox x86_64 target, QNX SDP 8.0 QCC)
 
 **Build and run instructions** (the form field "QNX version, target and toolchain used"):
@@ -204,5 +210,5 @@ QNX technologies and where to find them:
 
 In the demo video (https://youtu.be/dMKd7sEI8KY): 0:39-0:56 the QNX runtime and I/O board in the architecture, then the QNX page (threads, the runtime's resource manager, the system log); 1:17-2:06 deploy to QNX, live runs on the target, the watchdog, priorities and the pump.
 
-In the codelab: part 0 (mkqnximage, pidin), part 1 (SCHED_FIFO, slog2info, watchdog), part 2 (devctl on /dev/signallab), part 4 (a QNX program built with qcc that talks to the running loop by message passing; connections and channels in pidin).
+In the codelab: part 0 (mkqnximage, pidin), part 1 (SCHED_FIFO, slog2info, watchdog), part 2 (devctl on /dev/signallab), part 4 (a QNX program built with qcc that talks to the running loop by message passing; connections and channels in pidin). The codelab on camera: https://youtu.be/qPSZNbdOwTA (0:32 part 0, 4:46 part 4).
 ```
