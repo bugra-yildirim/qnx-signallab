@@ -101,6 +101,30 @@ what QNX is built for, and what SignalLab uses:
 - **Testing**: the C++ unit and parity tests run on Windows and on the QNX target; an automated UI
   self-test drives every Studio page, including live runs on QNX and the Windows = QNX comparison.
 
+## How we know it works
+
+- **The same results on Windows and QNX.** Compare runs one pipeline and one fault scenario on
+  both and checks every output step by step; they agree to floating-point rounding. The DSP and
+  filter blocks match NumPy/SciPy references, and the ONNX autoencoder's scores in C++ match
+  PyTorch's to 3.5e-7 (relative), over every SKAB experiment.
+- **Every injected fault ends in the safe state.** The UI self-test drives the live runs on the
+  QNX target and checks each case: an injected NaN, a silent UDP sender, a stalled sensor (the
+  kernel timeout), a killed runtime (the board watchdog), and the loop placed below a CPU load
+  (the watchdog again). Acknowledge only leaves the safe state once good data flows.
+- **No allocation in the real-time loop.** A unit test replaces `operator new` and runs 34 of
+  the 37 built-in blocks for 200 steps after warm-up; any allocation in `Engine::step()` fails
+  it. The three it leaves out are the CSV recorder (marked not real-time safe) and the two file
+  sources, which load their file in `prepare()`.
+- **Scored on real data, causally.** On the whole NASA IMS bearing test, the M-01 pipeline warns
+  68.3 h and goes critical 57.8 h before the end, with no false alarm before hour 85, for every
+  limit factor from 1.5 to 12. On public benchmarks: C-MAPSS FD001 RMSE 14.7 cycles on the 100
+  test engines; the UCI hydraulic rig's cooler, valve and pump 100 % and accumulator 80.8 % on
+  held-out blocks; SKAB 33 of 34 anomalies found.
+- **Tests that anyone can run.** `ctest`: 79 C++ test cases (unit and parity, also run on the QNX
+  target with `scripts\qnx-test.cmd`), the runtime, and Studio's self-test (151 checks on
+  Windows; `--selftest --qnx` adds the live checks on the target). A fresh clone of this
+  repository builds without a warning for Windows and for QNX 8.0 x86_64 and aarch64le.
+
 ## Challenges we ran into
 
 - **The Windows hypervisor and VirtualBox**: with Hyper-V or WSL 2 on, QNX hung at boot; Studio
