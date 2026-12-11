@@ -240,6 +240,7 @@ void exerciseForm(Report& r, PipelinePage* page, Project* project, const QString
 
 int runSelfTest(MainWindow& w, bool qnx) {
     quietMode() = true;
+    w.startPage()->refreshRecent();  // built before quiet mode: drop this user's recent projects
     Report r;
     Project* project = w.project();
     PipelinePage* pipe = w.pipelinePage();
