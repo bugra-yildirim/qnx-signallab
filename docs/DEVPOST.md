@@ -144,7 +144,7 @@ plug-ins, generating C++ from a pipeline, OPC UA / MQTT outputs, multi-channel m
 
 SignalLab was created for this hackathon: its first commit is from 20 November 2026, inside the
 submission period. The public repository starts from one squashed commit of 5 December 2026; the
-full development history (about 60 commits from 20 November on) is kept in a private repository
+full development history (about 70 commits from 20 November on) is kept in a private repository
 and can be shown to the judges on request.
 
 ## Data and licences
