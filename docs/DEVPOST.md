@@ -98,9 +98,6 @@ what QNX is built for, and what SignalLab uses:
 | `apps/studio/targetwizard.cpp` | Builds the target with the SDP's **`mkqnximage`** (x86_64, VirtualBox). |
 | `cmake/toolchains/qnx.cmake`, `scripts/build-qnx.cmd`, `scripts/qnx-test.cmd` | The QNX 8.0 cross build (x86_64 and aarch64le) and the test suite that runs on the target. |
 
-- **Testing**: the C++ unit and parity tests run on Windows and on the QNX target; an automated UI
-  self-test drives every Studio page, including live runs on QNX and the Windows = QNX comparison.
-
 ## How we know it works
 
 - **The same results on Windows and QNX.** Compare runs one pipeline and one fault scenario on
@@ -121,7 +118,7 @@ what QNX is built for, and what SignalLab uses:
   test engines; the UCI hydraulic rig's cooler, valve and pump 100 % and accumulator 80.8 % on
   held-out blocks; SKAB 33 of 34 anomalies found.
 - **Tests that anyone can run.** `ctest`: 79 C++ test cases (unit and parity, also run on the QNX
-  target with `scripts\qnx-test.cmd`), the runtime, and Studio's self-test (151 checks on
+  target with `scripts\qnx-test.cmd`), two runtime checks, and Studio's smoke test and self-test (151 checks on
   Windows; `--selftest --qnx` adds the live checks on the target). A fresh clone of this
   repository builds without a warning for Windows and for QNX 8.0 x86_64 and aarch64le.
 
@@ -173,8 +170,9 @@ and can be shown to the judges on request.
 
 ## Data and licences
 
-SignalLab is MIT-licensed. Data: NASA IMS bearing data (U.S. Government work) and SKAB (GPL-3.0),
-with notices in the repository. Built with QNX SDP 8.0 under its non-commercial licence; the QNX
+SignalLab is MIT-licensed. Data: NASA IMS bearing data and NASA C-MAPSS (U.S. Government works),
+SKAB (GPL-3.0) and the UCI hydraulic data set (Helwig et al., CC BY 4.0), with notices in the
+repository. Built with QNX SDP 8.0 under its non-commercial licence; the QNX
 programs in the release are distributed under BlackBerry's Exhibit B EULA; QNX timing results are
 not published. QNX is a trademark of BlackBerry Limited; this project is not affiliated
 with or endorsed by BlackBerry or QNX.
