@@ -25,7 +25,7 @@ advisory**. It does not stop the pump.
 |---|---|
 | F1 | 0.77 |
 | Anomalies found | 33 of 34 |
-| False alarm rate | high: the model finds everything it has not seen anomalous, so it only advises |
+| False alarm rate | high: the model calls anything it has not seen before anomalous, so it only advises |
 
 ## 2.1 Open the pump project
 
@@ -69,8 +69,8 @@ for the safe state.
 **What you should see:** about 48 s in, a short advisory that goes out again: the model's false
 alarm. The real one comes about 58 s in, half a second after the fault starts (5 rows to confirm).
 
-> **Why:** the model finds anything it has not seen anomalous, and its first warning comes before
-> the fault. That is why it only advises and does not stop the machine. Stopping is for rules.
+> **Why:** the model calls anything it has not seen before anomalous, and its first warning comes
+> before the fault. That is why it only advises and does not stop the machine. Stopping is for rules.
 
 ## 2.3 Bad data
 
@@ -100,7 +100,7 @@ data stopped* in the **Safety** tile. The board's watchdog does not trip: the lo
 its own rule brings the safe state.
 
 > **Why (QNX):** the dangerous failure of a monitoring system is data that stops quietly: the last
-> value keeps looking normal. SignalLab's loop never waits for ever. Here the **UDP rows** source
+> value keeps looking normal. SignalLab's loop never waits forever. Here the **UDP rows** source
 > waits for the next row only as long as its **Timeout** (1 s, a `select()` with a time limit):
 > when nothing arrives, the read returns, the loop knows the sensor is silent and its rule brings
 > the safe state, while the loop itself keeps running (so the board's watchdog stays quiet). The
